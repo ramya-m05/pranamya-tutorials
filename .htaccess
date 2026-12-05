@@ -1,1 +1,41 @@
 DirectoryIndex index.html index.php
+AddDefaultCharset UTF-8
+AddType text/markdown .md
+AddType application/json .json
+
+<IfModule mod_rewrite.c>
+RewriteEngine On
+
+# Redirect www to canonical apex domain
+RewriteCond %{HTTP_HOST} ^www\.pranamyatutorials\.com$ [NC]
+RewriteRule ^(.*)$ https://pranamyatutorials.com/$1 [R=301,L]
+
+# Content negotiation: serve Markdown when an agent requests Accept: text/markdown
+RewriteCond %{HTTP:Accept} text/markdown [NC]
+RewriteRule ^(index\.html)?$ markdown.php [L]
+
+# Clean MCP endpoint route
+RewriteRule ^mcp/?$ mcp.php [L]
+</IfModule>
+
+<IfModule mod_headers.c>
+  # Advertise llms.txt, Markdown alternate, and MCP Server Card via RFC 8288 Link headers
+  <Files "index.html">
+    Header merge Vary "Accept"
+    Header set Link "</llms.txt>; rel=\"llms-txt\", </index.md>; rel=\"alternate\"; type=\"text/markdown\", </.well-known/mcp/server-card.json>; rel=\"mcp-server-card\""
+  </Files>
+
+  <Files "llms.txt">
+    Header set Content-Type "text/plain; charset=utf-8"
+  </Files>
+
+  <Files "index.md">
+    Header set Content-Type "text/markdown; charset=utf-8"
+    Header merge Vary "Accept"
+  </Files>
+
+  <Files "server-card.json">
+    Header set Content-Type "application/json; charset=utf-8"
+    Header set Access-Control-Allow-Origin "*"
+  </Files>
+</IfModule>

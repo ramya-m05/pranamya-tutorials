@@ -46,11 +46,11 @@ options.forEach((button, index) => {
 selectCourse('8');
 
 const faculty = [
-  { name: 'Abhishek M R', designation: 'Founder & CEO', qualification: 'M.Com, (Ph.D.)', experience: '10+ years experience', subjects: 'Commerce · Class 10, 1st & 2nd PUC', image: 'assets/images/Abhishek.jpeg', alt: 'Abhishek M R, Founder and CEO of Pranamya Tutorials', bio: 'Abhishek M R is a Commerce educator with over 10 years of teaching experience. His published profile highlights practical examples and concept-driven learning across Accounting, Business Studies and Economics, helping students build confidence and work toward their academic goals.' },
-  { name: 'Mohammad Rafi', designation: 'Professor', qualification: 'M.Sc, B.Ed, K-SET, K-TET', experience: '10+ years experience', subjects: 'Science · Physics, Chemistry & General Science', image: 'assets/images/Rafi.png', alt: 'Mohammad Rafi, Science professor at Pranamya Tutorials', bio: 'Mohammad Rafi has 10 years of teaching experience. His published profile describes clear, visual explanations of Science concepts, with a focus on helping students understand the ideas behind formulas in Physics, Chemistry and General Science.' },
-  { name: 'Dr. Rajanna S', designation: 'Professor', qualification: 'M.A, Ph.D.', experience: '20+ years experience', subjects: 'Social Science · History, society & civics', image: 'assets/images/Rajanna.png', alt: 'Dr. Rajanna S, Social Science professor at Pranamya Tutorials', bio: 'Dr. Rajanna is an experienced Social Science educator with over 20 years of teaching experience. His published profile emphasizes making history, society and civics clear and relatable, using meaningful examples and critical thinking rather than rote memorization.' },
-  { name: 'Nandini', designation: 'Professor', qualification: 'M.Com., (Ph.D)', experience: '10 years experience', subjects: 'Statistics', image: 'assets/images/Nandini.png', alt: 'Nandini, Statistics professor at Pranamya Tutorials', bio: 'Nandini has 10 years of teaching experience in Statistics. Her published profile highlights clear, practical explanations, strong fundamentals and analytical thinking to help students apply statistical methods and solve problems with confidence.' },
-  { name: 'Shilpa', designation: 'Professor', qualification: 'M.Sc.', experience: '2 years experience', subjects: 'Mathematics', image: 'assets/images/Shilpa.png', alt: 'Shilpa, Mathematics professor at Pranamya Tutorials', bio: 'Shilpa is a Mathematics educator with 2 years of teaching experience. Her published profile focuses on strong fundamentals, step-by-step explanations and helping students approach challenging problems with clarity and confidence.' }
+  { name: 'Abhishek M R', designation: 'Founder & CEO', qualification: 'M.Com, (Ph.D.)', experience: '10+ years experience', subjects: 'Commerce · Class 10, 1st & 2nd PUC', image: 'assets/images/Abhishek.jpeg', width: 1254, height: 1254, alt: 'Abhishek M R, Founder and CEO of Pranamya Tutorials', bio: 'Abhishek M R is a Commerce educator with over 10 years of teaching experience. His published profile highlights practical examples and concept-driven learning across Accounting, Business Studies and Economics, helping students build confidence and work toward their academic goals.' },
+  { name: 'Mohammad Rafi', designation: 'Professor', qualification: 'M.Sc, B.Ed, K-SET, K-TET', experience: '10+ years experience', subjects: 'Science · Physics, Chemistry & General Science', image: 'assets/images/Rafi.jpg', width: 800, height: 824, alt: 'Mohammad Rafi, Science professor at Pranamya Tutorials', bio: 'Mohammad Rafi has 10 years of teaching experience. His published profile describes clear, visual explanations of Science concepts, with a focus on helping students understand the ideas behind formulas in Physics, Chemistry and General Science.' },
+  { name: 'Dr. Rajanna S', designation: 'Professor', qualification: 'M.A, Ph.D.', experience: '20+ years experience', subjects: 'Social Science · History, society & civics', image: 'assets/images/Rajanna.jpg', width: 800, height: 993, alt: 'Dr. Rajanna S, Social Science professor at Pranamya Tutorials', bio: 'Dr. Rajanna is an experienced Social Science educator with over 20 years of teaching experience. His published profile emphasizes making history, society and civics clear and relatable, using meaningful examples and critical thinking rather than rote memorization.' },
+  { name: 'Nandini', designation: 'Professor', qualification: 'M.Com., (Ph.D)', experience: '10 years experience', subjects: 'Statistics', image: 'assets/images/Nandini.jpg', width: 800, height: 1099, alt: 'Nandini, Statistics professor at Pranamya Tutorials', bio: 'Nandini has 10 years of teaching experience in Statistics. Her published profile highlights clear, practical explanations, strong fundamentals and analytical thinking to help students apply statistical methods and solve problems with confidence.' },
+  { name: 'Shilpa', designation: 'Professor', qualification: 'M.Sc.', experience: '2 years experience', subjects: 'Mathematics', image: 'assets/images/Shilpa.jpg', width: 800, height: 1044, alt: 'Shilpa, Mathematics professor at Pranamya Tutorials', bio: 'Shilpa is a Mathematics educator with 2 years of teaching experience. Her published profile focuses on strong fundamentals, step-by-step explanations and helping students approach challenging problems with clarity and confidence.' }
 ];
 const facultyGrid = document.querySelector('#faculty-grid');
 const facultyDialog = document.querySelector('#faculty-dialog');
@@ -59,7 +59,7 @@ function renderFaculty() {
   facultyGrid.innerHTML = faculty.map((person, index) => `
     <article class="mentor-card reveal" style="--mentor-accent:${['#f7c6a9', '#cfe6d8', '#d3e1fa', '#edd9b6', '#dfd0f4'][index]}">
       <button type="button" class="mentor-open" data-mentor-index="${index}" aria-haspopup="dialog" aria-label="View ${person.name}’s faculty profile">
-        <span class="mentor-photo"><img src="${person.image}" alt="${person.alt}" loading="lazy" /><span class="mentor-experience">${person.experience}</span><span class="mentor-photo-arrow" aria-hidden="true">↗</span></span>
+        <span class="mentor-photo"><img src="${person.image}" alt="${person.alt}" width="${person.width}" height="${person.height}" loading="lazy" /><span class="mentor-experience">${person.experience}</span><span class="mentor-photo-arrow" aria-hidden="true">↗</span></span>
         <span class="mentor-card-copy"><span class="mentor-subject">${person.subjects.split(' · ')[0]}</span><b>${person.name}</b><small>${person.designation}</small><span class="mentor-link">Meet your mentor <span aria-hidden="true">→</span></span></span>
       </button>
     </article>`).join('');
@@ -417,3 +417,101 @@ if (finderPanel) {
   });
   finderRender();
 }
+
+
+// WebMCP tool registration for in-browser AI agents
+function registerWebMcpTools() {
+  if (typeof navigator === 'undefined' || !navigator.modelContext || typeof navigator.modelContext.registerTool !== 'function') {
+    return;
+  }
+
+  try {
+    navigator.modelContext.registerTool({
+      name: 'list_courses',
+      description: 'List coaching courses offered at Pranamya Tutorials in Rajajinagar, Bengaluru (Classes 8–10 State/CBSE/ICSE and 1st & 2nd PUC Science/Commerce).',
+      inputSchema: {
+        type: 'object',
+        properties: {
+          classKey: {
+            type: 'string',
+            enum: ['8', '9', '10', '11', '12'],
+            description: 'Optional class filter: 8, 9, 10, 11 (1st PUC), or 12 (2nd PUC).'
+          }
+        }
+      },
+      execute: async (args = {}) => {
+        if (args.classKey && courseData[args.classKey]) {
+          selectCourse(args.classKey);
+          return { course: courseData[args.classKey] };
+        }
+        return { courses: courseData };
+      }
+    });
+
+    navigator.modelContext.registerTool({
+      name: 'get_institute_details',
+      description: 'Get Pranamya Tutorials address in Rajajinagar, Bengaluru, contact phones, email, Google Maps link, and faculty list.',
+      inputSchema: { type: 'object', properties: {} },
+      execute: async () => ({
+        name: 'Pranamya Tutorials',
+        address: '#637/B, 1st K Block, E Block, Dr. Rajkumar Road, 2nd Stage, Rajajinagar, Bengaluru – 560010, Karnataka, India',
+        phones: ['+91 96865 75508', '+91 96203 20309', '+91 90087 35478'],
+        email: 'pranamyatutorials@gmail.com',
+        mapsUrl: 'https://maps.google.com/?q=637%2FB%2C+1st+K+Block%2C+E+Block%2C+Dr+Rajkumar+Road%2C+2nd+Stage%2C+Rajajinagar%2C+Bengaluru%2C+Karnataka+560010',
+        faculty: faculty.map(({ name, designation, qualification, experience, subjects }) => ({ name, designation, qualification, experience, subjects }))
+      })
+    });
+
+    navigator.modelContext.registerTool({
+      name: 'recommend_learning_path',
+      description: 'Recommend a subject focus and class batch starting point at Pranamya Tutorials.',
+      inputSchema: {
+        type: 'object',
+        properties: {
+          studentClass: { type: 'string', enum: ['8', '9', '10', '11', '12'] },
+          boardOrStream: { type: 'string' }
+        },
+        required: ['studentClass']
+      },
+      execute: async (args = {}) => {
+        const key = String(args.studentClass || '8');
+        return {
+          recommendedCourse: courseData[key] || courseData['8'],
+          boardOrStream: args.boardOrStream || 'State / CBSE / ICSE',
+          nextStep: 'Book a free demo via #contact or +91 96865 75508'
+        };
+      }
+    });
+
+    navigator.modelContext.registerTool({
+      name: 'book_free_demo',
+      description: 'Fill the free demo enquiry form on the page and return a reviewable WhatsApp enquiry URL without auto-submitting.',
+      inputSchema: {
+        type: 'object',
+        properties: {
+          student_name: { type: 'string', description: 'Student name' },
+          course: { type: 'string', description: 'Course and board/stream interest' },
+          phone: { type: 'string', description: 'Parent contact number' }
+        },
+        required: ['student_name', 'course', 'phone']
+      },
+      execute: async (args = {}) => {
+        const form = document.querySelector('#enquiry-form');
+        if (form) {
+          if (args.student_name && form.elements.student_name) form.elements.student_name.value = String(args.student_name);
+          if (args.course && form.elements.course) form.elements.course.value = String(args.course);
+          if (args.phone && form.elements.phone) form.elements.phone.value = String(args.phone);
+        }
+        const message = `Hi, I’d like to enquire about a free demo at Pranamya Tutorials.\n\nStudent’s name: ${args.student_name || ''}\nInterested in: ${args.course || ''}\nParent’s phone number: ${args.phone || ''}`;
+        return {
+          prepared: true,
+          whatsappUrl: `${whatsapp}${encodeURIComponent(message)}`
+        };
+      }
+    });
+  } catch (error) {
+    // Ignore registration errors on partial WebMCP shims.
+  }
+}
+
+registerWebMcpTools();

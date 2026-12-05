@@ -1,3 +1,4 @@
 <?php
-header('Location: index.html', true, 302);
+header('Location: https://pranamyatutorials.com/', true, 301);
 exit;
+

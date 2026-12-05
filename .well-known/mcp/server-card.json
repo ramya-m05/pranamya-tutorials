@@ -1,0 +1,80 @@
+{
+  "$schema": "https://modelcontextprotocol.io/schemas/server-card/v1.json",
+  "name": "pranamya-tutorials",
+  "title": "Pranamya Tutorials Coaching Institute MCP Server",
+  "version": "1.0.0",
+  "description": "Public MCP server for Pranamya Tutorials in Rajajinagar, Bengaluru. Provides verified course offerings, faculty profiles, location details, FAQs, and free demo booking instructions.",
+  "protocolVersion": "2025-03-26",
+  "serverInfo": {
+    "name": "pranamya-tutorials",
+    "version": "1.0.0"
+  },
+  "endpoint": "https://pranamyatutorials.com/mcp",
+  "transport": {
+    "type": "streamable-http",
+    "endpoint": "https://pranamyatutorials.com/mcp"
+  },
+  "capabilities": {
+    "tools": {
+      "listChanged": false
+    },
+    "resources": {
+      "subscribe": false,
+      "listChanged": false
+    }
+  },
+  "tools": [
+    {
+      "name": "list_courses",
+      "description": "List coaching courses offered at Pranamya Tutorials for Classes 8–10 (Karnataka State, CBSE, ICSE) and 1st & 2nd PUC (Science & Commerce).",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "classKey": {
+            "type": "string",
+            "enum": ["8", "9", "10", "11", "12"],
+            "description": "Optional class filter: 8, 9, 10, 11 (1st PUC), or 12 (2nd PUC)."
+          }
+        }
+      }
+    },
+    {
+      "name": "get_institute_details",
+      "description": "Return Pranamya Tutorials address in Rajajinagar, Bengaluru, contact phone numbers, email, and Google Maps directions URL.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {}
+      }
+    },
+    {
+      "name": "list_faculty",
+      "description": "Return published faculty and mentor profiles at Pranamya Tutorials.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {}
+      }
+    },
+    {
+      "name": "get_faqs",
+      "description": "Return frequently asked questions and answers about Pranamya Tutorials batches, boards, demo classes, and progress updates.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {}
+      }
+    }
+  ],
+  "resources": [
+    {
+      "uri": "https://pranamyatutorials.com/llms.txt",
+      "name": "llms.txt",
+      "description": "Site summary and index for AI agents",
+      "mimeType": "text/plain"
+    },
+    {
+      "uri": "https://pranamyatutorials.com/index.md",
+      "name": "homepage-markdown",
+      "description": "Markdown version of the Pranamya Tutorials homepage",
+      "mimeType": "text/markdown"
+    }
+  ]
+}

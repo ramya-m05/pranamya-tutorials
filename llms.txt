@@ -1,0 +1,27 @@
+# Pranamya Tutorials
+
+> Concept-first coaching institute in Rajajinagar, Bengaluru for Classes 8–10 (Karnataka State, CBSE, and ICSE) and 1st & 2nd PUC (Science and Commerce).
+
+Pranamya Tutorials ("Strong Basics. Bright Futures.") provides small-batch tuition (typically 15–20 students per batch) with personal attention, structured notes, chapter-wise tests, and regular parent–teacher progress updates.
+
+- **Address:** #637/B, 1st K Block, E Block, Dr. Rajkumar Road, 2nd Stage, Rajajinagar, Bengaluru – 560010, Karnataka, India
+- **Phone:** +91 96865 75508 / +91 96203 20309 / +91 90087 35478
+- **Email:** pranamyatutorials@gmail.com
+- **Google Maps:** https://maps.google.com/?q=637%2FB%2C+1st+K+Block%2C+E+Block%2C+Dr+Rajkumar+Road%2C+2nd+Stage%2C+Rajajinagar%2C+Bengaluru%2C+Karnataka+560010
+
+## Key Pages
+
+- [Homepage](https://pranamyatutorials.com/): Overview, interactive class explorer, course finder, faculty mentors, FAQ, and free demo booking.
+- [Homepage (Markdown)](https://pranamyatutorials.com/index.md): Clean Markdown representation of the homepage.
+- [About Pranamya Tutorials](https://pranamyatutorials.com/about.html): Teaching philosophy, small-batch approach, and 10+ years of mentoring experience.
+- [Classes & Coaching Programs](https://pranamyatutorials.com/classes.html): Classes 8, 9, 10 / SSLC (State, CBSE, ICSE) and 1st & 2nd PUC (Science & Commerce).
+- [Faculty & Mentors](https://pranamyatutorials.com/faculty.html): Profiles of educators across Commerce, Science, Social Science, Statistics, and Mathematics.
+- [Gallery](https://pranamyatutorials.com/gallery.html): Classroom and student learning community moments.
+- [Location & Directions](https://pranamyatutorials.com/location.html): Rajajinagar address, embedded map, and contact links.
+- [Contact & Book Free Demo](https://pranamyatutorials.com/contact.html): Phone, WhatsApp, email, and free demo enquiry form.
+- [Terms & Privacy](https://pranamyatutorials.com/terms.html): Website terms of use and enquiry privacy notice.
+
+## Agent Endpoints
+
+- [MCP Server Card (SEP-1649)](https://pranamyatutorials.com/.well-known/mcp/server-card.json): Machine-readable MCP discovery card.
+- [MCP Streamable HTTP Endpoint](https://pranamyatutorials.com/mcp): JSON-RPC 2.0 endpoint exposing `list_courses`, `get_institute_details`, `list_faculty`, and `get_faqs`.
