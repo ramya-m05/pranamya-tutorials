@@ -15,6 +15,9 @@ Pranamya Tutorials ("Strong Basics. Bright Futures.") provides small-batch tuiti
 - [Homepage (Markdown)](https://pranamyatutorials.com/index.md): Clean Markdown representation of the homepage.
 - [About Pranamya Tutorials](https://pranamyatutorials.com/about.html): Teaching philosophy, small-batch approach, and 10+ years of mentoring experience.
 - [Classes & Coaching Programs](https://pranamyatutorials.com/classes.html): Classes 8, 9, 10 / SSLC (State, CBSE, ICSE) and 1st & 2nd PUC (Science & Commerce).
+- [Classes 8 & 9 Foundation Tuition](https://pranamyatutorials.com/classes-8-9-tuition-rajajinagar.html): Dedicated guide for 8th and 9th standard coaching in Rajajinagar.
+- [Class 10 & SSLC Board Coaching](https://pranamyatutorials.com/sslc-class-10-coaching-rajajinagar.html): Dedicated guide for Karnataka SSLC, CBSE, and ICSE Class 10 preparation.
+- [1st & 2nd PUC Coaching](https://pranamyatutorials.com/puc-coaching-rajajinagar.html): Dedicated guide for PUC Science (PCMB/PCMC) and Commerce streams.
 - [Faculty & Mentors](https://pranamyatutorials.com/faculty.html): Profiles of educators across Commerce, Science, Social Science, Statistics, and Mathematics.
 - [Gallery](https://pranamyatutorials.com/gallery.html): Classroom and student learning community moments.
 - [Location & Directions](https://pranamyatutorials.com/location.html): Rajajinagar address, embedded map, and contact links.

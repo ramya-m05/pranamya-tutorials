@@ -49,6 +49,9 @@ Concept-first coaching in Rajajinagar, Bengaluru for **Classes 8–10** (Karnata
 
 - [About Pranamya Tutorials](https://pranamyatutorials.com/about.html)
 - [Classes](https://pranamyatutorials.com/classes.html)
+- [Classes 8 & 9 Tuition](https://pranamyatutorials.com/classes-8-9-tuition-rajajinagar.html)
+- [Class 10 & SSLC Coaching](https://pranamyatutorials.com/sslc-class-10-coaching-rajajinagar.html)
+- [1st & 2nd PUC Coaching](https://pranamyatutorials.com/puc-coaching-rajajinagar.html)
 - [Faculty & Mentors](https://pranamyatutorials.com/faculty.html)
 - [Gallery](https://pranamyatutorials.com/gallery.html)
 - [Location & Directions](https://pranamyatutorials.com/location.html)

@@ -56,13 +56,16 @@ const facultyGrid = document.querySelector('#faculty-grid');
 const facultyDialog = document.querySelector('#faculty-dialog');
 const dialogClose = document.querySelector('#faculty-dialog-close');
 function renderFaculty() {
-  facultyGrid.innerHTML = faculty.map((person, index) => `
+  if (!facultyGrid) return;
+  if (!facultyGrid.querySelector('.mentor-card')) {
+    facultyGrid.innerHTML = faculty.map((person, index) => `
     <article class="mentor-card reveal" style="--mentor-accent:${['#f7c6a9', '#cfe6d8', '#d3e1fa', '#edd9b6', '#dfd0f4'][index]}">
       <button type="button" class="mentor-open" data-mentor-index="${index}" aria-haspopup="dialog" aria-label="View ${person.name}’s faculty profile">
         <span class="mentor-photo"><img src="${person.image}" alt="${person.alt}" width="${person.width}" height="${person.height}" loading="lazy" /><span class="mentor-experience">${person.experience}</span><span class="mentor-photo-arrow" aria-hidden="true">↗</span></span>
         <span class="mentor-card-copy"><span class="mentor-subject">${person.subjects.split(' · ')[0]}</span><b>${person.name}</b><small>${person.designation}</small><span class="mentor-link">Meet your mentor <span aria-hidden="true">→</span></span></span>
       </button>
     </article>`).join('');
+  }
   facultyGrid.querySelectorAll('.mentor-open').forEach((button) => button.addEventListener('click', () => openFaculty(Number(button.dataset.mentorIndex))));
 }
 function openFaculty(index) {
