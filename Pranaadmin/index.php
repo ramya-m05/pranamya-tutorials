@@ -1,4 +1,10 @@
 <?php
+// Without the final slash, the page's relative links would point to the wrong folder.
+$path = (string)parse_url($_SERVER['REQUEST_URI'] ?? '', PHP_URL_PATH);
+if (basename($path) === basename(__DIR__) && substr($path, -1) !== '/') {
+    header('Location: /' . ltrim($path, '/') . '/');
+    exit;
+}
 require_once __DIR__ . '/auth.php';
 header('X-Robots-Tag: noindex, nofollow');
 $csrf = pt_csrf_token();

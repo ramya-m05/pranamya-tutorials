@@ -7,7 +7,7 @@
  * device's first view of the day.
  */
 define('PT_NO_SESSION', true);
-require_once __DIR__ . '/admin/auth.php';
+require_once __DIR__ . '/Pranaadmin/auth.php';
 
 header('Cache-Control: no-store');
 

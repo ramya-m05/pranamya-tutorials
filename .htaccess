@@ -10,6 +10,10 @@ RewriteEngine On
 RewriteCond %{HTTP_HOST} ^www\.pranamyatutorials\.com$ [NC]
 RewriteRule ^(.*)$ https://pranamyatutorials.com/$1 [R=301,L]
 
+# The dashboard address works in any mix of capital and small letters
+RewriteCond %{REQUEST_URI} !^/Pranaadmin(/|$)
+RewriteRule ^pranaadmin/?$ /Pranaadmin/ [NC,R=302,L]
+
 # Content negotiation: serve Markdown when an agent requests Accept: text/markdown
 RewriteCond %{HTTP:Accept} text/markdown [NC]
 RewriteRule ^(index\.html)?$ markdown.php [L]
