@@ -142,7 +142,6 @@
     overview: 'Overview & Analytics',
     visitors: 'Site Visitors',
     enquiries: 'Enquiries CRM',
-    leadgen: 'Lead Generation & Campaigns',
     cms: 'Website Content Manager',
     gallery: 'Photo Gallery',
     settings: 'Security & Settings',
@@ -191,7 +190,6 @@
     renderVisits();
     populateCourseFilter();
     renderCrmTable();
-    renderLeadGen();
     renderCms();
     if (!state.galleryChanged) resetGallery();
     enhanceAllSelects();
@@ -415,101 +413,6 @@
     $('#notes-modal').close();
     showToast('Notes saved.');
     await loadDashboard();
-  });
-
-  // ---------- Lead Generation ----------
-  function buildUtmUrl() {
-    const base = $('#utm-page').value;
-    const src = $('#utm-source').value;
-    const camp = $('#utm-campaign').value.trim().replace(/[^a-zA-Z0-9_-]/g, '-').toLowerCase() || 'admissions';
-    const url = `${base}?utm_source=${encodeURIComponent(src)}&utm_campaign=${encodeURIComponent(camp)}`;
-    $('#utm-output').value = url;
-  }
-
-  function renderLeadGen() {
-    if (state.analytics) {
-      renderBarChart('#source-chart', Object.entries(state.analytics.by_source || {}));
-    }
-    buildUtmUrl();
-
-    const lg = state.content?.lead_gen || {};
-    $('#lg-cb-enabled').checked = lg.callback_enabled !== false;
-    $('#lg-cb-btn').value = lg.callback_button || 'Free Callback';
-    $('#lg-cb-title').value = lg.callback_title || 'Get a Free Callback & Demo Slot';
-    $('#lg-cb-sub').value = lg.callback_subtitle || '';
-
-    const templates = Array.isArray(lg.templates) && lg.templates.length ? lg.templates : [
-      { name: 'Demo Invite', text: 'Hello {student}, thank you for contacting Pranamya Tutorials, Rajajinagar! We would love to invite you for a free demo class for {course}.' },
-    ];
-    const sel = $('#lg-template-select');
-    const prevIdx = sel.value || '0';
-    sel.innerHTML = templates.map((t, i) => `<option value="${i}">${esc(t.name)}</option>`).join('');
-    sel.value = Number(prevIdx) < templates.length ? prevIdx : '0';
-    renderFollowupQueue();
-  }
-
-  function renderFollowupQueue() {
-    const templates = state.content?.lead_gen?.templates || [];
-    const idx = Number($('#lg-template-select').value || 0);
-    const tpl = templates[idx]?.text || 'Hello {student}, following up from Pranamya Tutorials regarding {course}.';
-    const activeLeads = state.enquiries.filter((r) => r.status === 'New' || r.status === 'Contacted');
-    const tbody = $('#followup-queue-body');
-    if (!activeLeads.length) {
-      tbody.innerHTML = '<tr><td colspan="5" class="muted">All leads have been followed up or enrolled!</td></tr>';
-      return;
-    }
-    tbody.innerHTML = activeLeads.map((r) => {
-      const waNum = dialNumber(r.phone);
-      const msg = tpl.replace(/\{student\}/g, r.student_name || 'there').replace(/\{course\}/g, r.course || 'your class');
-      return `
-        <tr>
-          <td><span class="cell-title">${esc(r.student_name)}</span><span class="cell-sub">${esc(r.phone)}</span></td>
-          <td>${esc(r.course)}</td>
-          <td><span class="cell-sub">${esc(r.source)}</span></td>
-          <td><span class="badge ${statusBadgeClass(r.status)}">${esc(r.status)}</span></td>
-          <td>
-            <div class="action-group">
-              ${waNum ? `<a class="action-pill wa" href="https://wa.me/${esc(waNum)}?text=${encodeURIComponent(msg)}" target="_blank" rel="noreferrer">Send WhatsApp ↗</a>` : ''}
-              ${waNum ? `<a class="action-pill call" href="tel:+${esc(waNum)}">Call</a>` : '<span class="cell-sub">No valid phone number</span>'}
-            </div>
-          </td>
-        </tr>
-      `;
-    }).join('');
-  }
-
-  $('#utm-page').addEventListener('change', buildUtmUrl);
-  $('#utm-source').addEventListener('change', buildUtmUrl);
-  $('#utm-campaign').addEventListener('input', buildUtmUrl);
-  $('#lg-template-select').addEventListener('change', renderFollowupQueue);
-
-  $('#copy-utm-btn').addEventListener('click', async () => {
-    const val = $('#utm-output').value;
-    try {
-      await navigator.clipboard.writeText(val);
-      showToast('Tracking URL copied to clipboard!');
-    } catch {
-      $('#utm-output').select();
-      document.execCommand('copy');
-      showToast('Tracking URL copied!');
-    }
-  });
-
-  $('#save-leadgen-btn').addEventListener('click', async () => {
-    state.content.lead_gen = {
-      ...(state.content.lead_gen || {}),
-      callback_enabled: $('#lg-cb-enabled').checked,
-      callback_button: $('#lg-cb-btn').value.trim() || 'Free Callback',
-      callback_title: $('#lg-cb-title').value.trim() || 'Get a Free Callback & Demo Slot',
-      callback_subtitle: $('#lg-cb-sub').value.trim(),
-    };
-    const { ok, data } = await api('save_content', { site_content: { lead_gen: state.content.lead_gen } });
-    if (!ok) {
-      showToast(data.message || 'Could not save lead widget settings.');
-      return;
-    }
-    state.content = data.site_content;
-    showToast('Lead generation widget settings saved!');
   });
 
   // ---------- Photos ----------

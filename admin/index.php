@@ -79,9 +79,6 @@ $csrf = pt_csrf_token();
           <svg class="ico nav-ico" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 4V3h6v1M9 10h6M9 14h6"/></svg> Enquiries CRM
           <span class="nav-badge" id="nav-new-badge" hidden>0</span>
         </button>
-        <button type="button" class="nav-item" data-view="leadgen">
-          <svg class="ico nav-ico" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/></svg> Lead Generation
-        </button>
         <button type="button" class="nav-item" data-view="cms">
           <svg class="ico nav-ico" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20l1-4L16.5 4.5a2.1 2.1 0 0 1 3 3L8 19z"/><path d="M14.5 6.5l3 3"/></svg> Website CMS
         </button>
@@ -261,108 +258,6 @@ $csrf = pt_csrf_token();
           </div>
         </section>
 
-        <!-- VIEW 2.5: LEAD GENERATION -->
-        <section id="view-leadgen" class="view-section" hidden>
-          <div class="charts-grid">
-            <div class="panel">
-              <div class="panel-head">
-                <h3>Lead Attribution by Source</h3>
-                <span class="panel-meta">Channels</span>
-              </div>
-              <div id="source-chart" class="bar-chart"></div>
-            </div>
-
-            <div class="panel">
-              <div class="panel-head">
-                <h3>UTM Campaign Link Builder</h3>
-                <span class="panel-meta">Trackable Links</span>
-              </div>
-              <p class="muted" style="margin-bottom:12px;">Create tracked links for Google Maps, Instagram bio, WhatsApp Status, Justdial, or printed Rajajinagar flyers. Every enquiry from these links auto-tags its source in your CRM.</p>
-              <div class="form-grid two-col">
-                <div>
-                  <label for="utm-page">Target Page</label>
-                  <select id="utm-page">
-                    <option value="https://pranamyatutorials.com/">Homepage</option>
-                    <option value="https://pranamyatutorials.com/sslc-class-10-coaching-rajajinagar.html">Class 10 / SSLC Page</option>
-                    <option value="https://pranamyatutorials.com/puc-coaching-rajajinagar.html">1st &amp; 2nd PUC Page</option>
-                    <option value="https://pranamyatutorials.com/classes-8-9-tuition-rajajinagar.html">Classes 8 &amp; 9 Page</option>
-                    <option value="https://pranamyatutorials.com/contact.html">Contact &amp; Demo Page</option>
-                  </select>
-                </div>
-                <div>
-                  <label for="utm-source">Channel / Source</label>
-                  <select id="utm-source">
-                    <option value="google-maps">Google Business / Maps</option>
-                    <option value="instagram">Instagram</option>
-                    <option value="whatsapp-status">WhatsApp Status</option>
-                    <option value="justdial">Justdial / Directory</option>
-                    <option value="flyer-qr">Printed Flyer / Poster</option>
-                    <option value="referral">Parent Referral</option>
-                  </select>
-                </div>
-              </div>
-              <div style="margin-top:10px;">
-                <label for="utm-campaign">Campaign Name</label>
-                <input id="utm-campaign" type="text" value="admissions-2026" placeholder="e.g. sslc-batch-2026" />
-              </div>
-              <div style="margin-top:10px;">
-                <label for="utm-output">Generated Tracking URL</label>
-                <div style="display:flex;gap:8px;">
-                  <input id="utm-output" type="text" readonly />
-                  <button type="button" id="copy-utm-btn" class="btn btn-primary" style="white-space:nowrap;">Copy Link</button>
-                </div>
-              </div>
-            </div>
-          </div>
-
-          <div class="panel">
-            <div class="panel-head">
-              <h3>Website Callback Lead-Capture Widget</h3>
-              <button type="button" id="save-leadgen-btn" class="btn btn-primary btn-sm">Save Widget Settings</button>
-            </div>
-            <div class="form-grid two-col">
-              <label class="checkbox-row" style="grid-column:1/-1;">
-                <input type="checkbox" id="lg-cb-enabled" />
-                <span>Show floating "Free Callback" lead-capture button on the homepage</span>
-              </label>
-              <div>
-                <label for="lg-cb-btn">Floating Button Label</label>
-                <input id="lg-cb-btn" type="text" />
-              </div>
-              <div>
-                <label for="lg-cb-title">Popup Headline</label>
-                <input id="lg-cb-title" type="text" />
-              </div>
-              <div style="grid-column:1/-1;">
-                <label for="lg-cb-sub">Popup Subtitle</label>
-                <input id="lg-cb-sub" type="text" />
-              </div>
-            </div>
-          </div>
-
-          <div class="panel">
-            <div class="panel-head">
-              <h3>Quick WhatsApp Follow-Up Queue</h3>
-              <select id="lg-template-select" style="max-width:240px;" aria-label="Choose WhatsApp template"></select>
-            </div>
-            <p class="muted" style="margin-bottom:12px;">Leads with status <strong>New</strong> or <strong>Contacted</strong> ready for instant 1-click WhatsApp follow-up using your selected template.</p>
-            <div class="table-wrap">
-              <table class="data-table">
-                <thead>
-                  <tr>
-                    <th>Student</th>
-                    <th>Course</th>
-                    <th>Source</th>
-                    <th>Status</th>
-                    <th>Instant Outreach</th>
-                  </tr>
-                </thead>
-                <tbody id="followup-queue-body"></tbody>
-              </table>
-            </div>
-          </div>
-        </section>
-
         <!-- VIEW 3: WEBSITE CMS -->
         <section id="view-cms" class="view-section" hidden>
           <div class="cms-header">
@@ -477,7 +372,7 @@ $csrf = pt_csrf_token();
           </div>
         </section>
 
-        <!-- VIEW 4: SETTINGS & SECURITY -->
+        <!-- VIEW 4: PHOTO GALLERY -->
         <section id="view-gallery" class="view-section" hidden>
           <div class="panel-actions-bar">
             <p class="muted">The first six photos also appear on the homepage. Get parents' permission before adding photos of students.</p>
@@ -489,6 +384,7 @@ $csrf = pt_csrf_token();
           <div id="gallery-list" class="gallery-admin-grid"></div>
         </section>
 
+        <!-- VIEW 5: SETTINGS & SECURITY -->
         <section id="view-settings" class="view-section" hidden>
           <div class="charts-grid">
             <div class="panel">
@@ -612,6 +508,6 @@ $csrf = pt_csrf_token();
   <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
 
   <script src="../phone-input.js" defer></script>
-  <script src="assets/admin.js?v=9" defer></script>
+  <script src="assets/admin.js?v=10" defer></script>
 </body>
 </html>
