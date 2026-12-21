@@ -5,7 +5,7 @@ const courseData = {
   '11': { tag: '1ST PUC · SCIENCE / COMMERCE', title: 'A new chapter. A stronger foundation.', description: 'Get comfortable with the concepts behind your PUC subjects. Learn to apply what you know and practise solving problems with purpose.', points: ['Science or Commerce', 'Concepts & application', 'Chapter-wise tests'] },
   '12': { tag: '2ND PUC · SCIENCE / COMMERCE', title: 'Keep your goals close. Keep practising.', description: 'Bring the pieces together with revision, past-paper practice and regular feedback as you prepare for your 2nd PUC board exams.', points: ['Science or Commerce', 'Past-paper revision', 'Full-length model tests'] }
 };
-const whatsapp = 'https://wa.me/919686575508?text=';
+let whatsapp = 'https://wa.me/919686575508?text=';
 const options = [...document.querySelectorAll('.course-option')];
 const detail = document.querySelector('.course-detail');
 function selectCourse(key, focusTab = false) {
@@ -24,13 +24,13 @@ function selectCourse(key, focusTab = false) {
   document.querySelector('#course-tag').textContent = course.tag;
   document.querySelector('#course-title').textContent = course.title;
   document.querySelector('#course-description').textContent = course.description;
-  document.querySelector('#course-points').innerHTML = course.points.map((point) => `<span>✦ ${point}</span>`).join('');
-  const label = key === '11' ? '1st PUC' : key === '12' ? '2nd PUC' : `Class ${key}`;
+  document.querySelector('#course-points').innerHTML = course.points.map((point) => `<span>✦ ${String(point).replace(/&/g, '&amp;').replace(/</g, '&lt;')}</span>`).join('');
+  const label = course.name || (key === '11' ? '1st PUC' : key === '12' ? '2nd PUC' : `Class ${key}`);
   const enquiry = document.querySelector('#course-enquiry');
   enquiry.href = '#contact';
-  enquiry.innerHTML = `Ask us about ${label} <span>→</span>`;
+  enquiry.innerHTML = `Ask us about ${label.replace(/&/g, '&amp;').replace(/</g, '&lt;')} <span>→</span>`;
 }
-options.forEach((button, index) => {
+function bindCourseTab(button, index) {
   button.addEventListener('click', () => selectCourse(button.dataset.course));
   button.addEventListener('keydown', (event) => {
     if (!['ArrowDown', 'ArrowUp', 'ArrowRight', 'ArrowLeft', 'Home', 'End'].includes(event.key)) return;
@@ -42,7 +42,28 @@ options.forEach((button, index) => {
     if (event.key === 'End') next = options.length - 1;
     selectCourse(options[next].dataset.course, true);
   });
-});
+}
+options.forEach(bindCourseTab);
+
+// Adds a tab for a course created in the admin dashboard.
+function addCourseTab(key, course) {
+  const button = options[0].cloneNode(true);
+  button.dataset.course = key;
+  button.classList.remove('active');
+  button.querySelector('.course-number').textContent = '✦';
+  button.querySelector('b').textContent = course.name;
+  button.querySelector('small').textContent = course.subtitle || '';
+  courseData[key] = {
+    name: course.name,
+    tag: course.tag || course.name.toUpperCase(),
+    title: course.title || course.name,
+    description: course.description || '',
+    points: Array.isArray(course.points) ? course.points : [],
+  };
+  options[0].parentElement.append(button);
+  options.push(button);
+  bindCourseTab(button, options.length - 1);
+}
 selectCourse('8');
 
 const faculty = [
@@ -55,11 +76,12 @@ const faculty = [
 const facultyGrid = document.querySelector('#faculty-grid');
 const facultyDialog = document.querySelector('#faculty-dialog');
 const dialogClose = document.querySelector('#faculty-dialog-close');
+const escFaculty = (s) => String(s ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 function renderFaculty() {
   if (!facultyGrid) return;
   if (!facultyGrid.querySelector('.mentor-card')) {
-    facultyGrid.innerHTML = faculty.map((person, index) => `
-    <article class="mentor-card reveal" style="--mentor-accent:${['#f7c6a9', '#cfe6d8', '#d3e1fa', '#edd9b6', '#dfd0f4'][index]}">
+    facultyGrid.innerHTML = faculty.map((entry) => Object.fromEntries(Object.entries(entry).map(([k, v]) => [k, escFaculty(v)]))).map((person, index) => `
+    <article class="mentor-card reveal" style="--mentor-accent:${['#f7c6a9', '#cfe6d8', '#d3e1fa', '#edd9b6', '#dfd0f4'][index % 5]}">
       <button type="button" class="mentor-open" data-mentor-index="${index}" aria-haspopup="dialog" aria-label="View ${person.name}’s faculty profile">
         <span class="mentor-photo"><img src="${person.image}" alt="${person.alt}" width="${person.width}" height="${person.height}" loading="lazy" /><span class="mentor-experience">${person.experience}</span><span class="mentor-photo-arrow" aria-hidden="true">↗</span></span>
         <span class="mentor-card-copy"><span class="mentor-subject">${person.subjects.split(' · ')[0]}</span><b>${person.name}</b><small>${person.designation}</small><span class="mentor-link">Meet your mentor <span aria-hidden="true">→</span></span></span>
@@ -188,19 +210,21 @@ document.querySelectorAll('.story-dot').forEach((button) => button.addEventListe
 */
 
 const galleryDialog = document.querySelector('#gallery-dialog');
-const galleryPhotoOpeners = document.querySelectorAll('[data-gallery-photo]');
 const galleryDialogImage = galleryDialog.querySelector('img');
 const galleryDialogTitle = document.querySelector('#gallery-dialog-title');
 const galleryDialogClose = document.querySelector('#gallery-dialog-close');
 galleryDialogClose.setAttribute('aria-label', 'Close gallery photo');
-galleryPhotoOpeners.forEach((button) => {
-  button.addEventListener('click', () => {
-    const photo = button.querySelector('img');
-    galleryDialogImage.src = photo.getAttribute('src');
-    galleryDialogImage.alt = photo.alt;
-    galleryDialogTitle.textContent = button.dataset.galleryCaption;
-    galleryDialog.showModal();
-  });
+// Listens on the grid because photos saved in the dashboard replace the built-in ones.
+document.querySelector('.gallery-photos').addEventListener('click', (event) => {
+  const button = event.target.closest('[data-gallery-photo]');
+  if (!button) return;
+  const photo = button.querySelector('img');
+  galleryDialogImage.src = photo.getAttribute('src');
+  galleryDialogImage.alt = photo.alt;
+  galleryDialogImage.width = photo.getAttribute('width');
+  galleryDialogImage.height = photo.getAttribute('height');
+  galleryDialogTitle.textContent = button.dataset.galleryCaption;
+  galleryDialog.showModal();
 });
 galleryDialogClose.addEventListener('click', () => galleryDialog.close());
 galleryDialog.addEventListener('click', (event) => {
@@ -230,8 +254,22 @@ if (form) {
       finderDetails = '';
     }
     const message = `Hi, I’d like to enquire about a free demo at Pranamya Tutorials.\n\nStudent’s name: ${studentName}\nInterested in: ${course}\nParent’s phone number: ${phone}${finderDetails}`;
-    status.textContent = 'Opening WhatsApp with your enquiry. Please review the message there and tap Send to submit it.';
-    window.location.href = `https://wa.me/919686575508?text=${encodeURIComponent(message)}`;
+    status.textContent = 'Saving enquiry and opening WhatsApp. Please review the message there and tap Send.';
+    try {
+      const fd = new FormData();
+      fd.append('student_name', studentName);
+      fd.append('course', course);
+      fd.append('phone', phone);
+      fd.append('message', finderDetails ? finderDetails.trim() : 'Free demo enquiry via homepage');
+      fd.append('source', window.getPranamyaLeadSource ? window.getPranamyaLeadSource('Homepage') : 'Homepage');
+      await Promise.race([
+        fetch('process_enquiry.php', { method: 'POST', body: fd, keepalive: true }).catch(() => {}),
+        new Promise((resolve) => setTimeout(resolve, 650)),
+      ]);
+    } catch (err) {
+      // Never block WhatsApp redirect if backend logging fails.
+    }
+    window.location.href = `${whatsapp}${encodeURIComponent(message)}`;
   });
 }
 
@@ -460,7 +498,7 @@ function registerWebMcpTools() {
         address: '#637/B, 1st K Block, E Block, Dr. Rajkumar Road, 2nd Stage, Rajajinagar, Bengaluru – 560010, Karnataka, India',
         phones: ['+91 96865 75508', '+91 96203 20309', '+91 90087 35478'],
         email: 'pranamyatutorials@gmail.com',
-        mapsUrl: 'https://maps.google.com/?q=637%2FB%2C+1st+K+Block%2C+E+Block%2C+Dr+Rajkumar+Road%2C+2nd+Stage%2C+Rajajinagar%2C+Bengaluru%2C+Karnataka+560010',
+        mapsUrl: 'https://www.google.com/maps?cid=4690652839072253181',
         faculty: faculty.map(({ name, designation, qualification, experience, subjects }) => ({ name, designation, qualification, experience, subjects }))
       })
     });
@@ -518,3 +556,157 @@ function registerWebMcpTools() {
 }
 
 registerWebMcpTools();
+
+
+// Live CMS content hydration from admin dashboard (site_content.php)
+(async function hydrateSiteContent() {
+  try {
+    const cms = await window.pranamyaContent; // Loaded by site-nav.js, which also updates the banner and contact details
+    if (!cms || typeof cms !== 'object') return;
+
+    // Homepage hero: each data-hero element keeps its icons and arrows; only its own text changes.
+    if (cms.updated_at && cms.hero) {
+      document.querySelectorAll('[data-hero]').forEach((el) => {
+        const text = cms.hero[el.dataset.hero];
+        const node = [...el.childNodes].find((n) => n.nodeType === Node.TEXT_NODE && n.nodeValue.trim());
+        if (text && node && node.nodeValue.trim() !== text) {
+          node.nodeValue = node.nodeValue.replace(/\S[\s\S]*\S|\S/, () => text);
+        }
+      });
+      const heroImage = document.querySelector('.hero-image');
+      if (cms.hero.image && heroImage.getAttribute('src') !== cms.hero.image) heroImage.src = cms.hero.image;
+      if (cms.hero.image_alt) heroImage.alt = cms.hero.image_alt;
+    }
+
+    // 1. WhatsApp number
+    if (cms.contact && cms.contact.whatsapp_number) {
+      const digits = String(cms.contact.whatsapp_number).replace(/\D/g, '');
+      if (digits) whatsapp = `https://wa.me/${digits}?text=`;
+    }
+
+    // 2. Courses
+    if (cms.courses && typeof cms.courses === 'object') {
+      Object.keys(cms.courses).forEach((k) => {
+        if (!courseData[k] && cms.courses[k]?.name) {
+          addCourseTab(k, cms.courses[k]);
+          return;
+        }
+        if (courseData[k] && cms.courses[k]) {
+          courseData[k] = {
+            tag: cms.courses[k].tag || courseData[k].tag,
+            title: cms.courses[k].title || courseData[k].title,
+            description: cms.courses[k].description || courseData[k].description,
+            points: Array.isArray(cms.courses[k].points) && cms.courses[k].points.length ? cms.courses[k].points : courseData[k].points,
+          };
+        }
+      });
+      const activeTab = document.querySelector('.course-option.active');
+      if (activeTab) selectCourse(activeTab.dataset.course);
+    }
+
+    // 3. Faculty (only re-render if CMS has saved updates)
+    if (cms.updated_at && Array.isArray(cms.faculty) && cms.faculty.length && facultyGrid) {
+      faculty.length = 0;
+      cms.faculty.forEach((f) => faculty.push(f));
+      facultyGrid.innerHTML = '';
+      renderFaculty();
+      facultyGrid.querySelectorAll('.reveal').forEach((el) => el.classList.add('is-visible'));
+    }
+
+    // 4. FAQs (only re-render if CMS has saved updates)
+    const faqList = document.querySelector('.faq-list');
+    if (cms.updated_at && Array.isArray(cms.faqs) && cms.faqs.length && faqList) {
+      const escHtml = (s) => String(s || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+      faqList.innerHTML = cms.faqs.map((item) => `<details><summary>${escHtml(item.q)}<span></span></summary><p>${escHtml(item.a)}</p></details>`).join('');
+      window.pranamyaApplyContact?.(cms.contact, faqList);
+    }
+  } catch (err) {
+    // Static HTML remains intact if site_content.php is unavailable.
+  }
+})();
+
+
+// UTM Campaign Attribution & Quick Callback Lead Generation Widget
+(function initLeadGeneration() {
+  // Capture UTM source/campaign from URL
+  try {
+    const params = new URLSearchParams(window.location.search);
+    const utmSource = params.get('utm_source');
+    const utmCampaign = params.get('utm_campaign');
+    if (utmSource) {
+      const label = utmCampaign ? `${utmSource} (${utmCampaign})` : utmSource;
+      sessionStorage.setItem('pranamyaLeadSource', label);
+    }
+  } catch (e) {}
+
+  window.getPranamyaLeadSource = (fallback) => {
+    try {
+      const saved = sessionStorage.getItem('pranamyaLeadSource');
+      return saved ? `${fallback} · ${saved}` : fallback;
+    } catch (e) {
+      return fallback;
+    }
+  };
+
+  const cbFab = document.querySelector('#callback-fab');
+  const cbDialog = document.querySelector('#callback-dialog');
+  const cbClose = document.querySelector('#callback-dialog-close');
+  const cbForm = document.querySelector('#callback-form');
+  if (!cbFab || !cbDialog || !cbForm) return;
+
+  cbFab.addEventListener('click', () => cbDialog.showModal());
+  cbClose.addEventListener('click', () => cbDialog.close());
+  cbDialog.addEventListener('click', (e) => { if (e.target === cbDialog) cbDialog.close(); });
+
+  cbForm.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    if (!cbForm.reportValidity()) return;
+    const status = document.querySelector('#cb-status');
+    const submitBtn = document.querySelector('#cb-submit');
+    const studentName = cbForm.elements.student_name.value.trim();
+    const phone = cbForm.elements.phone.value.trim();
+    const course = cbForm.elements.course.value.trim();
+
+    submitBtn.disabled = true;
+    status.textContent = 'Submitting your callback request…';
+    try {
+      const fd = new FormData();
+      fd.append('student_name', studentName);
+      fd.append('phone', phone);
+      fd.append('course', course);
+      fd.append('message', 'Quick callback & free demo request');
+      fd.append('source', window.getPranamyaLeadSource('Quick Callback'));
+      const res = await fetch('process_enquiry.php', { method: 'POST', body: fd });
+      const data = await res.json().catch(() => ({}));
+      if (res.ok && data.success) {
+        status.textContent = 'Callback requested! Our Rajajinagar counselor will call you shortly.';
+        cbForm.reset();
+        setTimeout(() => { if (cbDialog.open) cbDialog.close(); }, 2200);
+      } else {
+        status.textContent = data.message || 'Please enter a valid 10-digit mobile number starting with 6, 7, 8 or 9.';
+      }
+    } catch (err) {
+      status.textContent = `Could not reach server. Please call ${window.pranamyaPhone || '96865 75508'} directly.`;
+    } finally {
+      submitBtn.disabled = false;
+    }
+  });
+
+  // Hydrate callback widget settings from site_content.php
+  Promise.resolve(window.pranamyaContent)
+    .then((cms) => {
+      if (!cms || !cms.lead_gen) return;
+      if (cms.lead_gen.callback_enabled === false) {
+        cbFab.hidden = true;
+      } else {
+        cbFab.hidden = false;
+        const span = cbFab.querySelector('span');
+        if (span && cms.lead_gen.callback_button) span.textContent = cms.lead_gen.callback_button;
+        const t = document.querySelector('#callback-dialog-title');
+        const sub = document.querySelector('#callback-dialog-subtitle');
+        if (t && cms.lead_gen.callback_title) t.textContent = cms.lead_gen.callback_title;
+        if (sub && cms.lead_gen.callback_subtitle) sub.textContent = cms.lead_gen.callback_subtitle;
+      }
+    })
+    .catch(() => {});
+})();

@@ -1,0 +1,5 @@
+# Only photos saved by the admin dashboard are served from this folder
+Require all denied
+<FilesMatch "^[0-9a-f-]+\.jpg$">
+  Require all granted
+</FilesMatch>

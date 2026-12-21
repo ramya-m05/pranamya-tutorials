@@ -1,3 +1,2 @@
-<Files "enquiries.json">
-    Require all denied
-</Files>
+# Nothing in this folder is ever served to visitors
+Require all denied

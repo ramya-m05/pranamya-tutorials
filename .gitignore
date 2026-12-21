@@ -1,2 +1,6 @@
-# Keep enquiry submissions private and out of version control.
-data/enquiries.json
+# Keep enquiry submissions, admin credentials, and live CMS state private
+data/*
+!data/.htaccess
+# Photos added in the admin dashboard live only on the server
+uploads/*
+!uploads/.htaccess

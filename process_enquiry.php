@@ -9,6 +9,8 @@
 header('Content-Type: application/json; charset=utf-8');
 
 require_once __DIR__ . '/config.php';
+define('PT_NO_SESSION', true);
+require_once __DIR__ . '/admin/auth.php';
 
 
 // --------------------------------------------------
@@ -59,13 +61,13 @@ if ($student_name === '' || $phone === '' || $course === '') {
 // 4. Validate phone number
 // --------------------------------------------------
 
-// Must contain exactly 10 digits
-if (!preg_match('/^[0-9]{10}$/', $phone)) {
+$phone = pt_clean_mobile($phone);
+if ($phone === '') {
     http_response_code(400);
 
     echo json_encode([
         'success' => false,
-        'message' => 'Please enter a valid 10-digit phone number.'
+        'message' => 'Please enter a valid 10-digit mobile number starting with 6, 7, 8 or 9.'
     ]);
 
     exit;
@@ -109,7 +111,10 @@ $enquiry_data = [
     'phone'        => $phone,
     'email'        => $email !== '' ? $email : 'Not Provided',
     'course'       => $course,
-    'message'      => $message !== '' ? $message : 'No additional comments.'
+    'message'      => $message !== '' ? $message : 'No additional comments.',
+    'status'       => 'New',
+    'notes'        => '',
+    'source'       => trim($_POST['source'] ?? 'Website'),
 ];
 
 
@@ -117,49 +122,13 @@ $enquiry_data = [
 // 8. Save enquiry to JSON
 // --------------------------------------------------
 
-$data_dir = __DIR__ . '/data';
+// Saved under a lock so simultaneous enquiries cannot overwrite each other.
+$saved = pt_update_json(PT_ENQUIRIES_FILE, function (array $existing) use ($enquiry_data): array {
+    array_unshift($existing, $enquiry_data);
+    return $existing;
+});
 
-if (!is_dir($data_dir)) {
-    if (!mkdir($data_dir, 0755, true) && !is_dir($data_dir)) {
-        http_response_code(500);
-
-        echo json_encode([
-            'success' => false,
-            'message' => 'Unable to create enquiry data directory.'
-        ]);
-
-        exit;
-    }
-}
-
-$log_file = $data_dir . '/enquiries.json';
-
-$existing_enquiries = [];
-
-if (file_exists($log_file)) {
-    $json_content = file_get_contents($log_file);
-
-    if ($json_content !== false && trim($json_content) !== '') {
-        $decoded = json_decode($json_content, true);
-
-        if (is_array($decoded)) {
-            $existing_enquiries = $decoded;
-        }
-    }
-}
-
-array_unshift($existing_enquiries, $enquiry_data);
-
-$json_result = file_put_contents(
-    $log_file,
-    json_encode(
-        $existing_enquiries,
-        JSON_PRETTY_PRINT | JSON_UNESCAPED_UNICODE
-    ),
-    LOCK_EX
-);
-
-if ($json_result === false) {
+if (!$saved) {
     http_response_code(500);
 
     echo json_encode([
@@ -185,7 +154,7 @@ $google_error = '';
 $google_errno = 0;
 $google_response = '';
 
-if (!empty($google_script_url)) {
+if (!empty($google_script_url) && function_exists('curl_init')) {
 
     $google_curl = curl_init($google_script_url);
 

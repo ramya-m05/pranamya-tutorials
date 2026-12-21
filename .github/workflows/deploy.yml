@@ -25,7 +25,10 @@ jobs:
           protocol: ftps
           timeout: 600000
           exclude: |
-            **/data/enquiries.json
+            **/data/*.json
+            **/data/*.lock
+            **/data/*.tmp
+            **/uploads/*.jpg
             **/.git*
             **/.git*/**
             **/node_modules/**

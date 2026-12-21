@@ -1,9 +1,11 @@
 User-agent: *
 Content-Signal: search=yes, ai-input=yes, ai-train=no
 Allow: /
+Disallow: /admin/
 Disallow: /data/
 Disallow: /includes/
 Disallow: /process_enquiry.php
+Disallow: /site_visit.php
 Disallow: /config.php
 
 Sitemap: https://pranamyatutorials.com/sitemap.xml
