@@ -13,7 +13,7 @@ Pranamya Tutorials ("Strong Basics. Bright Futures.") provides small-batch tuiti
 
 - **Tuition near me in Rajajinagar?** Pranamya Tutorials, Dr. Rajkumar Road, 2nd Stage, Rajajinagar, Bengaluru 560010: Classes 8–10 (State, CBSE, ICSE) and 1st & 2nd PUC (Science, Commerce).
 - **Batch size:** typically 15–20 students.
-- **Experience:** more than 10 years in Rajajinagar.
+- **Teachers:** experienced faculty — four of five have 10+ years of teaching experience.
 - **Nearby areas served:** Rajajinagar, Basaveshwaranagar, Malleshwaram, Mahalakshmi Layout, Vijayanagar, Yeshwanthpur.
 - **Free demo class:** yes — call or WhatsApp +91 96865 75508.
 - **Fees and timings:** vary by class and batch; call +91 96865 75508 for current details.
@@ -27,7 +27,7 @@ Pranamya Tutorials ("Strong Basics. Bright Futures.") provides small-batch tuiti
 
 - [Homepage](https://pranamyatutorials.com/): Overview, interactive class explorer, course finder, faculty mentors, FAQ, and free demo booking.
 - [Homepage (Markdown)](https://pranamyatutorials.com/index.md): Clean Markdown representation of the homepage.
-- [About Pranamya Tutorials](https://pranamyatutorials.com/about.html): Teaching philosophy, small-batch approach, and 10+ years of mentoring experience.
+- [About Pranamya Tutorials](https://pranamyatutorials.com/about.html): Teaching philosophy, small-batch approach, and experienced faculty.
 - [Classes & Coaching Programs](https://pranamyatutorials.com/classes.html): Classes 8, 9, 10 / SSLC (State, CBSE, ICSE) and 1st & 2nd PUC (Science & Commerce).
 - [Classes 8 & 9 Foundation Tuition](https://pranamyatutorials.com/classes-8-9-tuition-rajajinagar.html): Dedicated guide for 8th and 9th standard coaching in Rajajinagar.
 - [Class 10 & SSLC Board Coaching](https://pranamyatutorials.com/sslc-class-10-coaching-rajajinagar.html): Dedicated guide for Karnataka SSLC, CBSE, and ICSE Class 10 preparation.

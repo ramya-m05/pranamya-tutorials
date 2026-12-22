@@ -5,7 +5,7 @@
 Concept-first coaching in Rajajinagar, Bengaluru for **Classes 8–10** (Karnataka State, CBSE, and ICSE) and **1st & 2nd PUC** (Science and Commerce).
 
 - **Batch Size:** Small batches of ~15–20 students for personal attention and doubt clearing
-- **Experience:** 10+ years of mentoring students
+- **Teachers:** experienced faculty, most with 10+ years of teaching
 - **Address:** #637/B, 1st K Block, E Block, Dr. Rajkumar Road, 2nd Stage, Rajajinagar, Bengaluru – 560010, Karnataka, India
 - **Phone:** [+91 96865 75508](tel:+919686575508) · [+91 96203 20309](tel:+919620320309) · [+91 90087 35478](tel:+919008735478)
 - **Email:** pranamyatutorials@gmail.com
