@@ -610,7 +610,11 @@ registerWebMcpTools();
       cms.faculty.forEach((f) => faculty.push(f));
       facultyGrid.innerHTML = '';
       renderFaculty();
-      facultyGrid.querySelectorAll('.reveal').forEach((el) => el.classList.add('is-visible'));
+      // Animate the new cards when they scroll into view (or show them at once if animations are off)
+      facultyGrid.querySelectorAll('.reveal').forEach((el) => {
+        if (revealObserver) revealObserver.observe(el);
+        else el.classList.add('is-visible');
+      });
     }
 
     // 4. FAQs (only re-render if CMS has saved updates)

@@ -81,3 +81,26 @@
  .location-card{padding:20px;}
  .map-frame{min-height:285px;}
 }
+
+/* Homepage gallery: link to the full gallery page */
+.gallery-all-link{display:inline-flex;align-items:center;gap:8px;margin:14px 0 0 4px;color:#d66f4c;font-weight:800;font-size:12px;text-decoration:none;border-bottom:2px solid #f6c9b4;padding-bottom:2px}
+.gallery-all-link:hover{border-bottom-color:#d66f4c}
+.gallery-copy .button+.gallery-all-link{margin-left:16px}
+
+/* Parent FAQs page and FAQ blocks on other pages */
+.facts-table{width:100%;border-collapse:collapse;background:#fff;border:1px solid #eee9e2;border-radius:16px;overflow:hidden;font-size:13px}
+.facts-table th,.facts-table td{padding:11px 15px;text-align:left;vertical-align:top;border-bottom:1px solid #f1eee9;line-height:1.55}
+.facts-table th{width:34%;color:#9b765c;font-weight:800;background:#fffaf5}
+.facts-table tr:last-child th,.facts-table tr:last-child td{border-bottom:0}
+.faq-jump{display:flex;flex-wrap:wrap;gap:8px;margin:22px 0 8px}
+.faq-jump a{padding:7px 13px;border-radius:999px;background:#fff1e8;color:#c45f3d;font-size:12px;font-weight:800;text-decoration:none}
+.faq-group{margin-top:38px;scroll-margin-top:90px}
+.faq-group>h2{margin:0 0 6px}
+.faq-qa{padding:18px 0;border-bottom:1px solid #eeece8}
+.faq-qa h3{margin:0 0 7px;font-family:var(--round);font-size:17px;line-height:1.35;color:#273043}
+.faq-qa p{margin:0;color:#5f6673;font-size:14px;line-height:1.75}
+.faq-updated{margin-top:26px;color:#9b9da4;font-size:12px}
+.page-faq{margin-top:46px}
+.page-faq .faq-list{margin-top:14px}
+.page-faq .faq-list p{color:#5f6673;font-size:14px;line-height:1.75}
+@media (max-width:640px){.facts-table th,.facts-table td{display:block;width:auto;padding:8px 13px}.facts-table th{border-bottom:0;padding-bottom:0;background:#fff}.faq-qa h3{font-size:16px}}

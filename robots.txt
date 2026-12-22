@@ -7,4 +7,24 @@ Disallow: /process_enquiry.php
 Disallow: /site_visit.php
 Disallow: /config.php
 
+# AI search and answer engines are welcome to read and cite this site
+User-agent: OAI-SearchBot
+User-agent: ChatGPT-User
+User-agent: PerplexityBot
+User-agent: Perplexity-User
+User-agent: Claude-SearchBot
+User-agent: Claude-User
+User-agent: Applebot
+User-agent: Bingbot
+User-agent: DuckAssistBot
+Allow: /
+Allow: /llms.txt
+Allow: /llms-full.txt
+Allow: /faq.html
+Disallow: /data/
+Disallow: /includes/
+Disallow: /process_enquiry.php
+Disallow: /site_visit.php
+Disallow: /config.php
+
 Sitemap: https://pranamyatutorials.com/sitemap.xml

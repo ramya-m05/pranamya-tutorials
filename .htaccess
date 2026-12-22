@@ -49,9 +49,9 @@ RewriteRule ^mcp/?$ mcp.php [L]
     Header set Link '</llms.txt>; rel="llms-txt", </index.md>; rel="alternate"; type="text/markdown", </.well-known/mcp/server-card.json>; rel="mcp-server-card"'
   </Files>
 
-  <Files "llms.txt">
+  <FilesMatch "^llms(-full)?\.txt$">
     Header set Content-Type "text/plain; charset=utf-8"
-  </Files>
+  </FilesMatch>
 
   <Files "index.md">
     Header set Content-Type "text/markdown; charset=utf-8"

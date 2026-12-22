@@ -1,0 +1,141 @@
+/* Site-wide animations. Every rule sits under html.motion-ok, which motion.js adds
+   only when the visitor has not asked for reduced motion, so the site stays fully
+   visible without JavaScript and for visitors who prefer less movement. */
+
+/* Thin progress bar at the very top that fills as you scroll */
+.motion-progress{position:fixed;top:0;left:0;right:0;height:4px;z-index:1000;pointer-events:none;
+  background:linear-gradient(90deg,#ee744c,#f6b44b,#5cc2a5);transform-origin:0 50%;transform:scaleX(0);
+  box-shadow:0 0 10px #ee744c66}
+html:not(.motion-ok) .motion-progress{display:none}
+
+/* Side-sliding cards must never make the page scroll sideways */
+html.motion-ok main,html.motion-ok .site-footer{overflow-x:clip}
+
+@keyframes motionFadeUp{from{opacity:0;transform:translateY(46px);filter:blur(6px)}to{opacity:1;transform:none;filter:none}}
+@keyframes motionFadeIn{from{opacity:0;transform:translateY(-20px)}to{opacity:1;transform:none}}
+@keyframes motionZoomIn{from{opacity:0;transform:scale(.8) rotate(-4deg)}70%{opacity:1;transform:scale(1.03) rotate(1deg)}to{opacity:1;transform:none}}
+@keyframes motionFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-14px)}}
+@keyframes motionSpin{to{transform:rotate(360deg)}}
+@keyframes motionGlow{0%,100%{box-shadow:0 9px 18px #ee744c2c,0 0 0 0 #ee744c55}50%{box-shadow:0 9px 18px #ee744c2c,0 0 0 12px #ee744c00}}
+@keyframes motionUnderline{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+
+/* Page-load entrance for the top section: each line rises in, one after another */
+html.motion-ok .hero-copy>*,
+html.motion-ok .page-hero .section-wrap>*{animation:motionFadeUp 1.1s cubic-bezier(.16,.8,.2,1) both}
+html.motion-ok .hero-copy>*:nth-child(2),html.motion-ok .page-hero .section-wrap>*:nth-child(2){animation-delay:.15s}
+html.motion-ok .hero-copy>*:nth-child(3),html.motion-ok .page-hero .section-wrap>*:nth-child(3){animation-delay:.3s}
+html.motion-ok .hero-copy>*:nth-child(4),html.motion-ok .page-hero .section-wrap>*:nth-child(4){animation-delay:.45s}
+html.motion-ok .hero-copy>*:nth-child(5),html.motion-ok .page-hero .section-wrap>*:nth-child(5){animation-delay:.6s}
+html.motion-ok .hero-copy>*:nth-child(n+6){animation-delay:.75s}
+html.motion-ok .hero-art{animation:motionZoomIn 1.4s cubic-bezier(.16,.8,.2,1) .2s both}
+html.motion-ok .hero-image{animation:motionFloat 6s ease-in-out 1.6s infinite}
+html.motion-ok .quick-facts{animation:motionFadeUp 1.1s cubic-bezier(.16,.8,.2,1) .7s both}
+html.motion-ok .site-header{animation:motionFadeIn .8s cubic-bezier(.16,.8,.2,1) both}
+html.motion-ok .eyebrow>span:first-child{display:inline-block;animation:motionSpin 8s linear infinite}
+
+/* "Book a free demo" buttons pulse gently to draw the eye */
+html.motion-ok .button-primary{animation:motionGlow 2.6s ease-in-out 2s infinite}
+
+/* Scroll reveal: elements rise, slide or zoom in as they come into view (stagger set by motion.js) */
+html.motion-ok .m-reveal{opacity:0;transform:translateY(60px);filter:blur(4px);
+  transition:opacity .9s ease var(--m-delay,0s),transform 1s cubic-bezier(.16,.8,.2,1) var(--m-delay,0s),filter .9s ease var(--m-delay,0s),rotate .25s ease-out}
+html.motion-ok .m-reveal-left{transform:translateX(-80px) rotateY(32deg)}
+html.motion-ok .m-reveal-right{transform:translateX(80px) rotateY(-32deg)}
+html.motion-ok .m-reveal-zoom{transform:rotateY(-88deg) scale(.92)}
+html.motion-ok .m-reveal.m-in{opacity:1;transform:none;filter:none}
+
+/* Section headings get an orange underline that draws in */
+html.motion-ok h2.m-reveal{position:relative}
+html.motion-ok h2.m-reveal.m-in::after{content:"";display:block;width:64px;height:4px;margin-top:10px;border-radius:4px;
+  background:linear-gradient(90deg,#ee744c,#f6b44b);transform-origin:0 50%;animation:motionUnderline .8s cubic-bezier(.16,.8,.2,1) .4s both}
+html.motion-ok [style*="text-align:center"] h2.m-reveal.m-in::after,html.motion-ok .center h2.m-reveal.m-in::after{margin-left:auto;margin-right:auto}
+
+/* Hover: cards lift and tilt, images zoom, buttons shine (only on devices with a mouse) */
+@media (hover:hover) and (pointer:fine){
+  html.motion-ok :is(.page-card,.faculty-page-card,.gallery-card,.approach-card,.mentor-card,.fact,.testimonial-card,.location-card,.quest-card).m-done,
+  html.motion-ok :is(.approach-card,.mentor-card,.fact){
+    transition:transform .45s cubic-bezier(.16,.8,.2,1),box-shadow .45s ease,rotate .25s ease-out}
+  html.motion-ok :is(.page-card,.faculty-page-card,.gallery-card,.approach-card,.mentor-card,.testimonial-card,.location-card,.quest-card):hover{
+    transform:translateY(-12px) scale(1.03);box-shadow:0 28px 50px #4b3c2726}
+  html.motion-ok .fact:hover{transform:translateY(-6px) scale(1.04)}
+  html.motion-ok :is(.gallery-card,.mentor-card,.faculty-page-card) img{transition:transform .8s cubic-bezier(.16,.8,.2,1)}
+  html.motion-ok :is(.gallery-card,.mentor-card,.faculty-page-card):hover img{transform:scale(1.12)}
+  html.motion-ok .gallery-card{overflow:hidden}
+
+  html.motion-ok .button{position:relative;overflow:hidden}
+  html.motion-ok .button:hover{transform:translateY(-4px) scale(1.05)}
+  html.motion-ok .button-primary::after{content:"";position:absolute;top:0;left:-60%;width:45%;height:100%;
+    background:linear-gradient(100deg,transparent,#ffffff80,transparent);transform:skewX(-20deg);pointer-events:none}
+  html.motion-ok .button-primary:hover::after{left:130%;transition:left .7s ease}
+  html.motion-ok .button span[aria-hidden="true"]{display:inline-block;transition:transform .3s cubic-bezier(.16,.8,.2,1)}
+  html.motion-ok .button:hover span[aria-hidden="true"]{transform:translateX(7px)}
+}
+
+/* Always show everything when printing */
+@media print{
+  html.motion-ok .m-reveal{opacity:1!important;transform:none!important;filter:none!important}
+  .motion-progress{display:none}
+}
+
+/* Gallery photos: each one "develops" like a printed photo - the frame opens from the
+   middle, the picture comes into focus from black-and-white to colour, then the label
+   pops in and the caption slides up. Left and right columns open from opposite sides. */
+@keyframes motionLabelPop{0%{opacity:0;transform:scale(.4) translateY(10px)}70%{opacity:1;transform:scale(1.12)}100%{opacity:1;transform:none}}
+html.motion-ok .gallery-card.m-photo{opacity:1;transform:none;filter:none}
+html.motion-ok .m-photo .gallery-photo{clip-path:inset(0 100% 0 0 round 15px);transform:rotateY(35deg) rotate(-3deg) scale(.9);
+  transition:clip-path 1.1s cubic-bezier(.7,0,.2,1) var(--m-delay,0s),transform 1.3s cubic-bezier(.16,.8,.2,1) var(--m-delay,0s)}
+html.motion-ok .m-photo.m-photo-alt .gallery-photo{clip-path:inset(0 0 0 100% round 15px);transform:rotateY(-35deg) rotate(3deg) scale(.9)}
+html.motion-ok .m-photo .gallery-photo img{transform:scale(1.45);filter:grayscale(1) blur(8px) brightness(1.15);
+  transition:transform 1.8s cubic-bezier(.16,.8,.2,1) var(--m-delay,0s),filter 1.6s ease calc(var(--m-delay,0s) + .3s)}
+html.motion-ok .m-photo .gallery-photo-label{opacity:0}
+html.motion-ok .m-photo .gallery-caption{opacity:0;transform:translateY(18px);
+  transition:opacity .7s ease calc(var(--m-delay,0s) + .9s),transform .7s cubic-bezier(.16,.8,.2,1) calc(var(--m-delay,0s) + .9s)}
+html.motion-ok .m-photo.m-in .gallery-photo{clip-path:inset(0 0 0 0 round 15px);transform:none}
+html.motion-ok .m-photo.m-in .gallery-photo img{transform:none;filter:none}
+html.motion-ok .m-photo.m-in .gallery-photo-label{animation:motionLabelPop .6s cubic-bezier(.16,.8,.2,1) calc(var(--m-delay,0s) + 1.1s) both}
+html.motion-ok .m-photo.m-in .gallery-caption{opacity:1;transform:none}
+@media (hover:hover) and (pointer:fine){
+  html.motion-ok .m-photo.m-in:hover .gallery-photo img{transform:scale(1.12);transition-delay:0s}
+}
+@media print{html.motion-ok .m-photo *{opacity:1!important;clip-path:none!important;filter:none!important;transform:none!important}}
+
+/* ---- Light 3D effects (driven by motion.js) ---- */
+/* Card groups get depth so tilting and flipping look three-dimensional */
+html.motion-ok .m-3d-stage,html.motion-ok .m-photo{perspective:1100px}
+html.motion-ok .m-photo{transition:rotate .25s ease-out}
+/* Soft shine that follows the mouse across a tilted card */
+.m-shine{position:absolute;inset:0;z-index:3;border-radius:inherit;pointer-events:none;opacity:0;
+  background:radial-gradient(circle at var(--mx,50%) var(--my,50%),#ffffff66 0%,#ffffff1f 30%,transparent 60%);
+  transition:opacity .3s ease}
+html.motion-ok [data-m-tilt]:hover>.m-shine{opacity:1}
+html:not(.motion-ok) .m-shine{display:none}
+/* Homepage photo layers glide smoothly as the mouse moves */
+html.motion-ok .hero :is(.art-blob,.hero-image,.float-note,.scribble-arrow){transition:translate .5s cubic-bezier(.16,.8,.2,1)}
+
+/* ---- Homepage teacher cards ("Kind people. Bright minds.") ----
+   Each card stands up from the table on a hinge, the coloured background rises
+   like a sunrise, the teacher steps up into the frame, the experience badge drops
+   in, then subject, name and "Meet your mentor" slide in one after another.
+   Uses animations that end on the normal look, so hover and tilt still work after. */
+@keyframes mentorStand{from{opacity:0;transform:perspective(900px) rotateX(72deg) translateY(50px)}60%{opacity:1}to{opacity:1;transform:none}}
+@keyframes mentorSunrise{from{clip-path:circle(0% at 50% 100%)}to{clip-path:circle(150% at 50% 100%)}}
+@keyframes mentorStepUp{from{opacity:0;transform:translateY(38%) scale(1.15)}to{opacity:1;transform:none}}
+@keyframes mentorBadge{0%{opacity:0;transform:translateY(-28px) scale(.5)}65%{opacity:1;transform:translateY(4px) scale(1.08)}100%{opacity:1;transform:none}}
+@keyframes mentorSlide{from{opacity:0;transform:translateX(-26px)}to{opacity:1;transform:none}}
+@keyframes mentorArrow{0%{opacity:0;transform:translateX(-30px)}70%{opacity:1;transform:translateX(5px)}100%{opacity:1;transform:none}}
+
+html.motion-ok .mentor-card.reveal{transition:box-shadow .25s,rotate .25s ease-out;transform-origin:50% 100%}
+html.motion-ok .mentor-card:nth-child(2){--mc:.18s}
+html.motion-ok .mentor-card:nth-child(3){--mc:.36s}
+html.motion-ok .mentor-card:nth-child(4){--mc:.54s}
+html.motion-ok .mentor-card:nth-child(n+5){--mc:.72s}
+html.motion-ok .mentor-card.reveal.is-visible{animation:mentorStand 1.1s cubic-bezier(.16,.8,.2,1) var(--mc,0s) backwards}
+html.motion-ok .mentor-card.is-visible .mentor-photo{animation:mentorSunrise 1.1s cubic-bezier(.6,0,.2,1) calc(var(--mc,0s) + .35s) backwards}
+html.motion-ok .mentor-card.is-visible .mentor-photo img{animation:mentorStepUp 1.2s cubic-bezier(.16,.8,.2,1) calc(var(--mc,0s) + .6s) backwards}
+html.motion-ok .mentor-card.is-visible .mentor-experience{animation:mentorBadge .7s cubic-bezier(.16,.8,.2,1) calc(var(--mc,0s) + 1.15s) backwards}
+html.motion-ok .mentor-card.is-visible .mentor-photo-arrow{animation:mentorArrow .6s cubic-bezier(.16,.8,.2,1) calc(var(--mc,0s) + 1.3s) backwards}
+html.motion-ok .mentor-card.is-visible .mentor-card-copy>*{animation:mentorSlide .6s cubic-bezier(.16,.8,.2,1) calc(var(--mc,0s) + .9s) backwards}
+html.motion-ok .mentor-card.is-visible .mentor-card-copy>:nth-child(2){animation-delay:calc(var(--mc,0s) + 1s)}
+html.motion-ok .mentor-card.is-visible .mentor-card-copy>:nth-child(3){animation-delay:calc(var(--mc,0s) + 1.1s)}
+html.motion-ok .mentor-card.is-visible .mentor-card-copy>:nth-child(n+4){animation-delay:calc(var(--mc,0s) + 1.2s)}
+html.motion-ok .mentor-card.is-visible .mentor-link>span{display:inline-block;animation:mentorArrow .6s cubic-bezier(.16,.8,.2,1) calc(var(--mc,0s) + 1.45s) backwards}

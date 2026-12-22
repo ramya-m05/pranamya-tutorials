@@ -135,6 +135,10 @@
         return card;
       }));
     });
+    // The homepage shows the first 6 photos; the link names how many there are in all.
+    document.querySelectorAll('[data-gallery-all]').forEach((link) => {
+      link.firstChild.textContent = photos.length > 6 ? `See all ${photos.length} photos ` : 'See all photos ';
+    });
   };
 
   // app.js waits for this too. It resolves to null when the saved content is unavailable.
