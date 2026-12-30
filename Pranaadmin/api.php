@@ -336,7 +336,8 @@ if ($action === 'save_content' && $method === 'POST') {
         pt_json_response(['success' => false, 'message' => 'Keep at least one photo in the gallery.'], 400);
     }
     $updated = [
-        'hero'         => is_array($incoming['hero'] ?? null) ? pt_clean_hero($incoming['hero']) : $current['hero'],
+        'hero'         => is_array($incoming['hero'] ?? null) ? pt_clean_section('hero', $incoming['hero']) : $current['hero'],
+        'play'         => is_array($incoming['play'] ?? null) ? pt_clean_section('play', $incoming['play']) : $current['play'],
         'gallery'      => $gallery,
         'announcement' => is_array($incoming['announcement'] ?? null) ? $incoming['announcement'] : $current['announcement'],
         'contact'      => is_array($incoming['contact'] ?? null) ? $incoming['contact'] : $current['contact'],

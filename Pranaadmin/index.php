@@ -20,7 +20,7 @@ $csrf = pt_csrf_token();
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Nunito:wght@700;800;900&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="assets/admin.css?v=6" />
+  <link rel="stylesheet" href="assets/admin.css?v=7" />
 </head>
 <body data-csrf="<?php echo htmlspecialchars($csrf, ENT_QUOTES, 'UTF-8'); ?>">
 
@@ -270,6 +270,7 @@ $csrf = pt_csrf_token();
             <div class="cms-tabs" role="tablist">
               <button type="button" class="cms-tab active" data-cms-tab="general">Announcement &amp; Contact</button>
               <button type="button" class="cms-tab" data-cms-tab="hero">Homepage Hero</button>
+              <button type="button" class="cms-tab" data-cms-tab="play">Playful Section</button>
               <button type="button" class="cms-tab" data-cms-tab="courses">Courses (8–12)</button>
               <button type="button" class="cms-tab" data-cms-tab="faculty">Faculty</button>
               <button type="button" class="cms-tab" data-cms-tab="faqs">FAQs</button>
@@ -347,6 +348,28 @@ $csrf = pt_csrf_token();
               <h3>Hero Text</h3>
               <p class="muted" style="margin-bottom:12px;">Leave a box empty to go back to the original wording.</p>
               <div class="form-grid two-col" id="hero-fields"></div>
+            </div>
+          </div>
+
+          <!-- CMS Tab: Playful Section -->
+          <div id="cms-tab-play" class="cms-pane" hidden>
+            <div class="panel">
+              <h3>Playful Section Photo</h3>
+              <div class="hero-photo-row">
+                <img id="play-photo-preview" alt="Current playful section photo" />
+                <div>
+                  <p class="muted">The oval photo beside the mini quiz on the homepage. The website cuts it the same way as this preview, so check that faces are not cut off.</p>
+                  <div class="photo-actions">
+                    <label class="btn btn-ghost btn-sm file-btn">Change Photo<input type="file" id="play-photo-input" accept="image/jpeg,image/png,image/webp" /></label>
+                    <button type="button" class="btn btn-ghost btn-sm" id="play-photo-reset">Use Original Photo</button>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="panel">
+              <h3>Playful Section Text</h3>
+              <p class="muted" style="margin-bottom:12px;">Leave a box empty to go back to the original wording.</p>
+              <div class="form-grid two-col" id="play-fields"></div>
             </div>
           </div>
 
@@ -514,6 +537,6 @@ $csrf = pt_csrf_token();
   <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
 
   <script src="../phone-input.js" defer></script>
-  <script src="assets/admin.js?v=10" defer></script>
+  <script src="assets/admin.js?v=11" defer></script>
 </body>
 </html>

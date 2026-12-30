@@ -10,7 +10,7 @@
     content: null,
     gallery: [], // Photos being edited; state.content.gallery is what is saved
     galleryChanged: false,
-    heroPhoto: null, // A newly chosen hero photo, uploaded on save
+    sectionPhotos: { hero: null, play: null }, // Newly chosen homepage photos, uploaded on save
     activeView: 'overview',
     activeCmsTab: 'general',
   };
@@ -555,52 +555,60 @@
   }));
 
   window.addEventListener('beforeunload', (e) => {
-    if (state.galleryChanged || state.heroPhoto) e.preventDefault();
+    if (state.galleryChanged || Object.values(state.sectionPhotos).some(Boolean)) e.preventDefault();
   });
 
-  // ---------- Homepage Hero ----------
-  const originalHeroPhoto = 'assets/images/hero-students.webp';
-  const heroFields = [
-    ['headline_1', 'Headline, Line 1 (keep it short)', 40], ['headline_2', 'Headline, Line 2 (orange)', 40],
-    ['eyebrow', 'Small Line Above the Headline', 80], ['image_alt', 'What the Photo Shows (helps Google)', 200],
-    ['intro', 'Introduction', 300], ['detail', 'Details (classes, boards, area)', 300],
-    ['button_primary', 'Orange Button', 40], ['button_secondary', 'Second Button', 40],
-    ['proof_1_title', 'Highlight 1, Bold', 60], ['proof_1_text', 'Highlight 1, Text', 60],
-    ['proof_2_title', 'Highlight 2, Bold', 60], ['proof_2_text', 'Highlight 2, Text', 60],
-    ['note_1_text', 'Photo Note 1, Text', 40], ['note_1_bold', 'Photo Note 1, Bold', 40],
-    ['note_2_text', 'Photo Note 2, Text', 40], ['note_2_bold', 'Photo Note 2, Bold', 40],
-  ];
+  // ---------- Homepage sections with a photo and text ----------
+  const homeSections = {
+    hero: { originalPhoto: 'assets/images/hero-students.webp', fields: [
+      ['headline_1', 'Headline, Line 1 (keep it short)', 40], ['headline_2', 'Headline, Line 2 (orange)', 40],
+      ['eyebrow', 'Small Line Above the Headline', 80], ['image_alt', 'What the Photo Shows (helps Google)', 200],
+      ['intro', 'Introduction', 300], ['detail', 'Details (classes, boards, area)', 300],
+      ['button_primary', 'Orange Button', 40], ['button_secondary', 'Second Button', 40],
+      ['proof_1_title', 'Highlight 1, Bold', 60], ['proof_1_text', 'Highlight 1, Text', 60],
+      ['proof_2_title', 'Highlight 2, Bold', 60], ['proof_2_text', 'Highlight 2, Text', 60],
+      ['note_1_text', 'Photo Note 1, Text', 40], ['note_1_bold', 'Photo Note 1, Bold', 40],
+      ['note_2_text', 'Photo Note 2, Text', 40], ['note_2_bold', 'Photo Note 2, Bold', 40],
+    ] },
+    play: { originalPhoto: 'assets/images/learning-activity-group.jpg', fields: [
+      ['headline_1', 'Headline, Line 1 (keep it short)', 40], ['headline_2', 'Headline, Line 2 (orange)', 40],
+      ['eyebrow', 'Small Line Above the Headline', 80], ['caption', 'Note on the Photo', 60],
+      ['intro', 'Introduction', 300], ['image_alt', 'What the Photo Shows (helps Google)', 200],
+    ] },
+  };
 
-  function setHeroPhoto(photo) {
-    if (state.heroPhoto) URL.revokeObjectURL(state.heroPhoto.preview);
-    state.heroPhoto = photo;
-    $('#hero-photo-preview').src = photo ? photo.preview : `../${state.content.hero.image}`;
+  function setSectionPhoto(name, photo) {
+    if (state.sectionPhotos[name]) URL.revokeObjectURL(state.sectionPhotos[name].preview);
+    state.sectionPhotos[name] = photo;
+    $(`#${name}-photo-preview`).src = photo ? photo.preview : `../${state.content[name].image}`;
   }
 
-  function renderCmsHero() {
-    const hero = state.content.hero;
-    $('#hero-fields').innerHTML = heroFields.map(([key, label, max]) => {
-      const attrs = `id="hero-${key}" data-hf="${key}" maxlength="${max}"`;
-      return `<div><label for="hero-${key}">${label}</label>${max === 300
-        ? `<textarea ${attrs} rows="3">${esc(hero[key])}</textarea>`
-        : `<input ${attrs} value="${esc(hero[key])}" />`}</div>`;
+  function renderCmsSection(name) {
+    const saved = state.content[name];
+    $(`#${name}-fields`).innerHTML = homeSections[name].fields.map(([key, label, max]) => {
+      const attrs = `id="${name}-${key}" data-section="${name}" data-sf="${key}" maxlength="${max}"`;
+      return `<div><label for="${name}-${key}">${label}</label>${max === 300
+        ? `<textarea ${attrs} rows="3">${esc(saved[key])}</textarea>`
+        : `<input ${attrs} value="${esc(saved[key])}" />`}</div>`;
     }).join('');
-    setHeroPhoto(null);
+    setSectionPhoto(name, null);
   }
 
-  $('#hero-photo-input').addEventListener('change', (e) => {
-    const [file] = e.target.files;
-    e.target.value = '';
-    if (!file) return;
-    withBusyButton($('#save-cms-btn'), async () => {
-      setHeroPhoto(await preparePhoto(file));
-      showToast('Photo ready. Click Save Website Changes to publish.');
-    }, 'Preparing photo…');
-  });
+  Object.entries(homeSections).forEach(([name, section]) => {
+    $(`#${name}-photo-input`).addEventListener('change', (e) => {
+      const [file] = e.target.files;
+      e.target.value = '';
+      if (!file) return;
+      withBusyButton($('#save-cms-btn'), async () => {
+        setSectionPhoto(name, await preparePhoto(file));
+        showToast('Photo ready. Click Save Website Changes to publish.');
+      }, 'Preparing photo…');
+    });
 
-  $('#hero-photo-reset').addEventListener('click', () => {
-    state.content.hero.image = originalHeroPhoto;
-    setHeroPhoto(null);
+    $(`#${name}-photo-reset`).addEventListener('click', () => {
+      state.content[name].image = section.originalPhoto;
+      setSectionPhoto(name, null);
+    });
   });
 
   // ---------- Website CMS ----------
@@ -627,7 +635,7 @@
     $('#cms-email').value = c.contact?.email || '';
     $('#cms-address').value = c.contact?.address || '';
 
-    renderCmsHero();
+    Object.keys(homeSections).forEach(renderCmsSection);
     renderCmsCourses();
     renderCmsFaculty();
     renderCmsFaqs();
@@ -729,7 +737,7 @@
       email: $('#cms-email').value.trim(),
       address: $('#cms-address').value.trim(),
     };
-    $$('[data-hf]').forEach((input) => { c.hero[input.dataset.hf] = input.value.trim(); });
+    $$('[data-sf]').forEach((input) => { c[input.dataset.section][input.dataset.sf] = input.value.trim(); });
     $$('[data-course-key]').forEach((card) => {
       const k = card.dataset.courseKey;
       const added = card.querySelector('[data-cf="name"]');
@@ -819,9 +827,10 @@
       showToast('Enter a name for the new course, or remove it.');
       return;
     }
-    if (state.heroPhoto) {
-      state.content.hero.image = (await uploadPhoto(state.heroPhoto.blob)).image;
-      setHeroPhoto(null);
+    for (const [name, photo] of Object.entries(state.sectionPhotos)) {
+      if (!photo) continue;
+      state.content[name].image = (await uploadPhoto(photo.blob)).image;
+      setSectionPhoto(name, null);
     }
     // The gallery has its own Save button.
     const { gallery, ...updated } = collectCmsFromDom({ dropBlank: true });

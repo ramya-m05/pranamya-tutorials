@@ -564,19 +564,22 @@ registerWebMcpTools();
     const cms = await window.pranamyaContent; // Loaded by site-nav.js, which also updates the banner and contact details
     if (!cms || typeof cms !== 'object') return;
 
-    // Homepage hero: each data-hero element keeps its icons and arrows; only its own text changes.
-    if (cms.updated_at && cms.hero) {
-      document.querySelectorAll('[data-hero]').forEach((el) => {
-        const text = cms.hero[el.dataset.hero];
+    // Homepage sections: each data-hero/data-play element keeps its icons and arrows; only its own text changes.
+    const applySection = (name, saved, photo) => {
+      if (!cms.updated_at || !saved) return;
+      document.querySelectorAll(`[data-${name}]`).forEach((el) => {
+        const text = saved[el.dataset[name]];
         const node = [...el.childNodes].find((n) => n.nodeType === Node.TEXT_NODE && n.nodeValue.trim());
         if (text && node && node.nodeValue.trim() !== text) {
           node.nodeValue = node.nodeValue.replace(/\S[\s\S]*\S|\S/, () => text);
         }
       });
-      const heroImage = document.querySelector('.hero-image');
-      if (cms.hero.image && heroImage.getAttribute('src') !== cms.hero.image) heroImage.src = cms.hero.image;
-      if (cms.hero.image_alt) heroImage.alt = cms.hero.image_alt;
-    }
+      if (!photo) return;
+      if (saved.image && photo.getAttribute('src') !== saved.image) photo.src = saved.image;
+      if (saved.image_alt) photo.alt = saved.image_alt;
+    };
+    applySection('hero', cms.hero, document.querySelector('.hero-image'));
+    applySection('play', cms.play, document.querySelector('.play-image-frame img'));
 
     // 1. WhatsApp number
     if (cms.contact && cms.contact.whatsapp_number) {

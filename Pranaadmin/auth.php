@@ -198,6 +198,15 @@ function pt_default_site_content(): array {
             'image' => 'assets/images/hero-students.webp',
             'image_alt' => 'Indian students learning together in a bright, welcoming study space',
         ],
+        'play' => [
+            'eyebrow' => 'Take a tiny brain break',
+            'headline_1' => 'Learning can be',
+            'headline_2' => 'a little playful.',
+            'intro' => 'Jump into a five-question mini quest across maths, science and logic. No grades—just points for giving it a go.',
+            'caption' => 'Questions welcome. Wonder encouraged.',
+            'image' => 'assets/images/learning-activity-group.jpg',
+            'image_alt' => 'Teacher helping a small group of students with their notebooks at Pranamya Tutorials',
+        ],
         'gallery' => [
             ['image' => 'assets/images/CR2.jpeg', 'width' => 1600, 'height' => 1200, 'group' => false, 'title' => 'Learning in Action', 'caption' => 'Every lesson is a step towards a brighter future. With the right guidance and dedication, great things begin in the classroom.', 'alt' => 'Students working at their desks as a teacher offers guidance in a classroom'],
             ['image' => 'assets/images/Nandihills.jpg', 'width' => 1142, 'height' => 872, 'group' => true, 'title' => 'Memories Beyond Classrooms', 'caption' => 'Learning, laughter and unforgettable memories! Celebrating togetherness beyond textbooks and classroom walls.', 'alt' => 'Pranamya Tutorials students and an adult posing beside a Karnataka flag on Nandi Hills'],
@@ -346,13 +355,14 @@ function pt_clean_text($text, int $max): string {
     return preg_match('/^.{0,' . $max . '}/us', $text, $found) ? trim($found[0]) : '';
 }
 
-/** Blank or invalid hero fields go back to the original wording and photo. */
-function pt_clean_hero(array $hero): array {
+/** Cleans a homepage section ('hero' or 'play'). Blank or invalid fields go back to the original wording and photo. */
+function pt_clean_section(string $section, $fields): array {
+    $fields = is_array($fields) ? $fields : [];
     $clean = [];
-    foreach (pt_default_site_content()['hero'] as $key => $default) {
+    foreach (pt_default_site_content()[$section] as $key => $default) {
         $value = $key === 'image'
-            ? (pt_is_photo_path($hero[$key] ?? null) ? $hero[$key] : '')
-            : pt_clean_text($hero[$key] ?? '', 300);
+            ? (pt_is_photo_path($fields[$key] ?? null) ? $fields[$key] : '')
+            : pt_clean_text($fields[$key] ?? '', 300);
         $clean[$key] = $value !== '' ? $value : $default;
     }
     return $clean;
@@ -381,7 +391,7 @@ function pt_clean_gallery(array $photos): array {
 
 /** Deletes uploaded photos that the old content used and the new content does not. */
 function pt_delete_unused_photos(array $old, array $new): void {
-    $used = fn(array $c): array => array_merge(array_column($c['gallery'] ?? [], 'image'), [$c['hero']['image'] ?? '']);
+    $used = fn(array $c): array => array_merge(array_column($c['gallery'] ?? [], 'image'), [$c['hero']['image'] ?? '', $c['play']['image'] ?? '']);
     foreach (array_unique(array_diff($used($old), $used($new))) as $path) {
         if (preg_match('#^uploads/([0-9a-f-]+\.jpg)$#D', (string)$path, $m) && is_file(PT_UPLOADS_DIR . '/' . $m[1])) {
             unlink(PT_UPLOADS_DIR . '/' . $m[1]);
@@ -397,7 +407,8 @@ function pt_get_site_content(): array {
     }
     return [
         'announcement' => array_merge($defaults['announcement'], is_array($saved['announcement'] ?? null) ? $saved['announcement'] : []),
-        'hero' => pt_clean_hero(is_array($saved['hero'] ?? null) ? $saved['hero'] : []),
+        'hero' => pt_clean_section('hero', $saved['hero'] ?? null),
+        'play' => pt_clean_section('play', $saved['play'] ?? null),
         'gallery' => is_array($saved['gallery'] ?? null) && !empty($saved['gallery']) ? $saved['gallery'] : $defaults['gallery'],
         'contact' => array_merge($defaults['contact'], is_array($saved['contact'] ?? null) ? $saved['contact'] : []),
         'courses' => is_array($saved['courses'] ?? null) && !empty($saved['courses']) ? $saved['courses'] : $defaults['courses'],
