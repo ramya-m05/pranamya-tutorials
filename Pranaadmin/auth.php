@@ -19,14 +19,18 @@ if (!defined('PT_NO_SESSION') && session_status() === PHP_SESSION_NONE) {
     session_start();
 }
 
-define('PT_DATA_DIR', dirname(__DIR__) . '/data');
+// Enquiries, the login and uploaded photos are kept beside the website folder, where replacing
+// the website's files cannot delete them. Without that folder they stay inside the website.
+$ptPrivateDir = dirname(__DIR__, 2) . '/pranamya-private';
+define('PT_STORAGE_DIR', @is_dir($ptPrivateDir . '/data') && @is_dir($ptPrivateDir . '/uploads') ? $ptPrivateDir : dirname(__DIR__));
+define('PT_DATA_DIR', PT_STORAGE_DIR . '/data');
 define('PT_AUTH_FILE', PT_DATA_DIR . '/admin_auth.json');
 define('PT_ENQUIRIES_FILE', PT_DATA_DIR . '/enquiries.json');
 define('PT_CONTENT_FILE', PT_DATA_DIR . '/site_content.json');
 define('PT_VISITS_FILE', PT_DATA_DIR . '/visits.json');
 define('PT_SETUP_FILE', PT_DATA_DIR . '/admin_setup.json');
 define('PT_ATTEMPTS_FILE', PT_DATA_DIR . '/login_attempts.json');
-define('PT_UPLOADS_DIR', dirname(__DIR__) . '/uploads');
+define('PT_UPLOADS_DIR', PT_STORAGE_DIR . '/uploads');
 define('PT_MAX_ATTEMPTS', 5);
 define('PT_LOCKOUT_SECONDS', 15 * 60);
 

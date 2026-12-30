@@ -18,6 +18,10 @@ RewriteRule ^pranaadmin/?$ /Pranaadmin/ [NC,R=302,L]
 RewriteCond %{HTTP:Accept} text/markdown [NC]
 RewriteRule ^(index\.html)?$ markdown.php [L]
 
+# Dashboard photos kept in the private folder outside the website
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteRule ^uploads/([0-9a-f-]+\.jpg)$ uploaded_photo.php?name=$1 [L]
+
 # Clean MCP endpoint route
 RewriteRule ^mcp/?$ mcp.php [L]
 </IfModule>
