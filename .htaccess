@@ -10,6 +10,12 @@ RewriteEngine On
 RewriteCond %{HTTP_HOST} ^www\.pranamyatutorials\.com$ [NC]
 RewriteRule ^(.*)$ https://pranamyatutorials.com/$1 [R=301,L]
 
+# Old and short page addresses go to the current pages
+RewriteRule ^(about|classes|contact|faculty|faq|gallery|location|terms)(\.php|/)?$ https://pranamyatutorials.com/$1.html [R=301,L]
+RewriteRule ^courses(\.php|/)?$ https://pranamyatutorials.com/classes.html [R=301,L]
+RewriteRule ^(admissions|enquiry)(\.php|/)?$ https://pranamyatutorials.com/contact.html [R=301,L]
+RewriteRule ^(home|index)(\.php|/)?$ https://pranamyatutorials.com/ [R=301,L]
+
 # The dashboard address works in any mix of capital and small letters
 RewriteCond %{REQUEST_URI} !^/Pranaadmin(/|$)
 RewriteRule ^pranaadmin/?$ /Pranaadmin/ [NC,R=302,L]
