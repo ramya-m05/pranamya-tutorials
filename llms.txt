@@ -21,7 +21,7 @@ Pranamya Tutorials ("Strong Basics. Bright Futures.") provides small-batch tuiti
 
 ## Full Details
 
-- [llms-full.txt](https://pranamyatutorials.com/llms-full.txt): All facts, faculty and 24 parent FAQs in one Markdown file.
+- [llms-full.txt](https://pranamyatutorials.com/llms-full.txt): All facts, faculty and 31 parent FAQs in one Markdown file.
 
 ## Key Pages
 
@@ -32,10 +32,13 @@ Pranamya Tutorials ("Strong Basics. Bright Futures.") provides small-batch tuiti
 - [Classes 8 & 9 Foundation Tuition](https://pranamyatutorials.com/classes-8-9-tuition-rajajinagar.html): Dedicated guide for 8th and 9th standard coaching in Rajajinagar.
 - [Class 10 & SSLC Board Coaching](https://pranamyatutorials.com/sslc-class-10-coaching-rajajinagar.html): Dedicated guide for Karnataka SSLC, CBSE, and ICSE Class 10 preparation.
 - [1st & 2nd PUC Coaching](https://pranamyatutorials.com/puc-coaching-rajajinagar.html): Dedicated guide for PUC Science (PCMB/PCMC) and Commerce streams.
+- [PUC Commerce Coaching](https://pranamyatutorials.com/puc-commerce-coaching-rajajinagar.html): Accountancy, Business Studies, Economics and Statistics for 1st & 2nd PUC.
+- [Maths & Science Tuition](https://pranamyatutorials.com/maths-science-tuition-rajajinagar.html): Classes 8–10 and PUC Science.
+- [CBSE & ICSE Tuition](https://pranamyatutorials.com/cbse-icse-tuition-rajajinagar.html): Classes 8, 9 and 10.
 - [Faculty & Mentors](https://pranamyatutorials.com/faculty.html): Profiles of educators across Commerce, Science, Social Science, Statistics, and Mathematics.
 - [Gallery](https://pranamyatutorials.com/gallery.html): Classroom and student learning community moments.
 - [Location & Directions](https://pranamyatutorials.com/location.html): Rajajinagar address, embedded map, and contact links.
-- [Parent FAQs](https://pranamyatutorials.com/faq.html): 24 direct answers on classes, boards, subjects, batch size, tests, parent updates, fees, timings, nearby areas and the free demo class.
+- [Parent FAQs](https://pranamyatutorials.com/faq.html): 31 direct answers on classes, boards, subjects, batch size, tests, parent updates, fees, timings, nearby areas and the free demo class.
 - [Contact & Book Free Demo](https://pranamyatutorials.com/contact.html): Phone, WhatsApp, email, and free demo enquiry form.
 - [Terms & Privacy](https://pranamyatutorials.com/terms.html): Website terms of use and enquiry privacy notice.
 

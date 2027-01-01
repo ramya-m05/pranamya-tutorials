@@ -104,3 +104,5 @@
 .page-faq .faq-list{margin-top:14px}
 .page-faq .faq-list p{color:#5f6673;font-size:14px;line-height:1.75}
 @media (max-width:640px){.facts-table th,.facts-table td{display:block;width:auto;padding:8px 13px}.facts-table th{border-bottom:0;padding-bottom:0;background:#fff}.faq-qa h3{font-size:16px}}
+
+.facts-table a,.page-card p a:not(.text-link){color:#c45f3d;font-weight:700;text-decoration:underline;text-underline-offset:3px}
