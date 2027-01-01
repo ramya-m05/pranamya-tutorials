@@ -1,5 +1,6 @@
-# Only photos saved by the admin dashboard are served from this folder
-Require all denied
-<FilesMatch "^[0-9a-f-]+\.jpg$">
-  Require all granted
+# Only photos saved by the admin dashboard are served from this folder. Everything else is refused
+# by name, so that Hostinger still passes photos kept in the private folder to uploaded_photo.php.
+Options -Indexes
+<FilesMatch "^(?![0-9a-f-]+\.jpg$)">
+  Require all denied
 </FilesMatch>
